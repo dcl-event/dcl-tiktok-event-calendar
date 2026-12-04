@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🟡PRIDE with FEST MIDDLE</title>
+<meta name="robots" content="noindex">
+<!-- このページは「いまの回」へ転送するだけのページです。
+     飛び先は assets/pride-current.js の1か所で決まります。
+     毎月そこだけ直せば、このファイルは触らなくて大丈夫です。 -->
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;
+       background:#0d0f14;color:#c4c9d4;
+       font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+  .b{text-align:center;padding:24px;line-height:1.9}
+  .t{font-size:15px;font-weight:700;color:#ffeab0;margin-bottom:6px}
+  .s{font-size:13px}
+  a{color:#ffeab0}
+</style>
+</head>
+<body>
+<div class="b">
+  <div class="t">PRIDE with FEST</div>
+  <div class="s">ページをひらいています…</div>
+  <div class="s" id="fb"><noscript><a href="pride5-gold.html">こちらをタップしてください</a></noscript></div>
+</div>
+<script src="assets/pride-current.js"></script>
+<script>
+(function(){
+  var C = window.PRIDE_CURRENT || {};
+  var go = C["middle"] || "pride5-gold.html";
+  var url = go + location.search + location.hash;
+  // replace にすると、戻るボタンでこの転送ページに戻ってこない
+  try { location.replace(url); } catch(e) { location.href = url; }
+  setTimeout(function(){
+    var fb = document.getElementById("fb");
+    if (fb) fb.innerHTML = '<a href="' + url + '">ひらかない場合はこちらをタップ</a>';
+  }, 1500);
+})();
+</script>
+</body>
+</html>

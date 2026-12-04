@@ -206,13 +206,13 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
    （hideSeeds と同じ理由＝当月ダイヤの順が分かってしまうため）。 */
 .edeck{position:relative}
 .edeck-rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-left:2px;
   margin:0;padding:6px 2px 16px;list-style:none;
   scrollbar-width:none;-ms-overflow-style:none}
 .edeck-rail::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){.edeck-rail{scroll-behavior:auto}}
 .ecard{position:relative;flex:0 0 auto;width:170px;min-height:198px;
-  scroll-snap-align:center;
+  scroll-snap-align:start;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
   padding:20px 14px 16px;border-radius:16px;
   background:linear-gradient(170deg,var(--panel2),var(--panel) 62%);
@@ -895,16 +895,16 @@ function countdownInto(root, target){
   dots.innerHTML = items.map(() => "<i></i>").join("");
   const marks = [...dots.children];
 
+  const PAD = 2;                                   /* rail の左の余白 */
+  const maxScroll = () => rail.scrollWidth - rail.clientWidth;
+  const leftOf = el => Math.max(0, Math.min(maxScroll(), el.offsetLeft - PAD));
+  /* いま左端に来ているカードを返す。
+     右端で「最後のカード」を返すようにすると、数字が 6 → 9 と飛んで
+     壊れて見えるので、ここでは飛ばさない（止まったことは矢印の無効で示す）。 */
   const current = () => {
-    /* 端では必ず最初／最後を返す。カードを中央で止める作りなので、
-       いちばん近いカードで判定すると左端でも2枚目が選ばれてしまうため。 */
-    if (rail.scrollLeft <= 2) return 0;
-    if (rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2) return items.length - 1;
-    const mid = rail.scrollLeft + rail.clientWidth / 2;
     let best = 0, bd = Infinity;
     items.forEach((el, i) => {
-      const c = el.offsetLeft + el.offsetWidth / 2;
-      const d = Math.abs(c - mid);
+      const d = Math.abs(leftOf(el) - rail.scrollLeft);
       if (d < bd) { bd = d; best = i; }
     });
     return best;
@@ -916,10 +916,17 @@ function countdownInto(root, target){
     prev.disabled = rail.scrollLeft <= 2;
     next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
   };
+  /* カード1枚ぶんの移動量（カード幅＋すきま） */
+  const step = () => items[1] ? items[1].offsetLeft - items[0].offsetLeft : items[0].offsetWidth;
   const go = d => {
     const i = Math.min(items.length - 1, Math.max(0, current() + d));
-    const el = items[i];
-    rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2 });
+    let left = leftOf(items[i]);
+    /* 右端では最後のカードを左端に寄せきれないので、計算上どこにも動かないことがある。
+       そのときはカード1枚ぶんだけずらす。 */
+    if (Math.abs(left - rail.scrollLeft) < 4) {
+      left = Math.max(0, Math.min(maxScroll(), rail.scrollLeft + d * step()));
+    }
+    rail.scrollTo({ left });
   };
   prev.addEventListener("click", () => go(-1));
   next.addEventListener("click", () => go(1));

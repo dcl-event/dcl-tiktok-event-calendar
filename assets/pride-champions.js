@@ -29,8 +29,9 @@ window.PRIDE_CHAMPIONS = [
   /* ── 🔴 TOP の系譜 ── */
   { ev: "PRIDE 第1回",          ttl: "初代王者",
     label: "PRIDE 第1回 ／ 初代王者",
-    div: "TOP",    name: "イマミオ",       user: "",              when: "",
-    note: "表記はカタカナで「イマミオ」。8月の DCL MATCH とは別の大会（2026-11-17 福本確認）" },
+    div: "TOP",    name: "イマミオ",       user: "mio_nico5",     when: "",
+    note: "表記はカタカナで「イマミオ」。8月の DCL MATCH とは別の大会（2026-11-17 福本確認）。"
+        + "TikTokのユーザー名は 2026-12-04 に福本から。いまの表示名は「ミオ☕️🌿夜カフェ」" },
 
   { ev: "PRIDE 第2回",          ttl: "2代目王者",
     label: "PRIDE 第2回 ／ 2代目王者",

@@ -351,11 +351,13 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
 .hplate.mid .edge{background:linear-gradient(180deg,#d9dee8,rgba(217,222,232,0))}
 .hplate .burst{position:absolute;left:-46px;top:50%;width:240px;height:240px;
   transform:translateY(-50%);pointer-events:none;opacity:.42;
-  background:conic-gradient(from 0deg,rgba(255,214,120,.85) 0 1.2deg,transparent 1.2deg 11deg);
+  background:repeating-conic-gradient(from 0deg,
+    rgba(255,214,120,.7) 0 1.1deg, transparent 1.1deg 12deg);
   -webkit-mask:radial-gradient(circle, transparent 0 32%, #000 42%, transparent 72%);
           mask:radial-gradient(circle, transparent 0 32%, #000 42%, transparent 72%);
   animation:burstspin 34s linear infinite}
-.hplate.mid .burst{background:conic-gradient(from 0deg,rgba(228,234,244,.8) 0 1.2deg,transparent 1.2deg 11deg)}
+.hplate.mid .burst{background:repeating-conic-gradient(from 0deg,
+    rgba(228,234,244,.65) 0 1.1deg, transparent 1.1deg 12deg)}
 @keyframes burstspin{to{transform:translateY(-50%) rotate(360deg)}}
 .hplate .sheen{position:absolute;top:0;left:-55%;width:38%;height:100%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,245,214,.2),transparent);

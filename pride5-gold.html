@@ -39,6 +39,17 @@ body{
 .brandbar{display:flex;justify-content:center;margin:8px 0 18px}
 .brandbar img{height:30px;width:auto;opacity:.9}
 
+/* ── 仮の山割りバナー（data 側の provisional を消すと自動で非表示） ── */
+.prov{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:13px 15px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,200,61,.15),rgba(255,200,61,.05));
+  border:1px solid rgba(255,200,61,.46)}
+.prov .pv-tag{flex:none;font-weight:800;font-size:12.5px;letter-spacing:.1em;color:#1a1403;
+  background:#ffc83d;border-radius:6px;padding:4px 10px;margin-top:1px}
+.prov .pv-tx{font-size:13px;line-height:1.75;color:#c4c9d4}
+.prov .pv-tx b{display:block;color:#ffeab0;font-size:14.5px;margin-bottom:3px;letter-spacing:.02em}
+.prov .pv-tx u{text-decoration:none;color:#ffeab0;font-weight:700}
+@media(max-width:480px){.prov{padding:11px 12px;gap:10px}.prov .pv-tx{font-size:12.5px}.prov .pv-tx b{font-size:13.5px}}
+
 /* ── hero ── */
 header.hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 22px 24px;
   margin-bottom:14px;border:1px solid var(--line-lt);
@@ -401,6 +412,35 @@ body.intro-on{overflow:hidden}
 }
 .twolist{margin:10px 0 14px;padding-left:18px;line-height:2.0;font-size:14px}
 .twolist li::marker{color:var(--gold)}
+/* 名前の横のTikTokリンク。同じ表示名の人がいるので、本人のアカウントへ飛べるようにしてあります */
+.ttl{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:21px;height:21px;margin-left:6px;border-radius:6px;vertical-align:-4px;
+  text-decoration:none;color:var(--muted);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  transition:color .15s,background .15s,border-color .15s}
+.ttl svg{display:block;width:11px;height:11px;fill:currentColor}
+.ttl:hover,.ttl:focus-visible{color:#fff;background:rgba(255,255,255,.18);
+  border-color:rgba(255,255,255,.36)}
+.ttl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bslot .ttl{margin-left:0}
+@media(max-width:480px){.ttl{width:24px;height:24px}.ttl svg{width:12px;height:12px}}
+
+/* 優勝したことがある人の王冠。シード番号の四角をそのまま使っています。
+   金色のベタ塗りは「その試合に勝った人」の色なので、こちらは細枠にして役割を分けています。 */
+.s.cr{width:auto;height:20px;flex:0 0 auto;display:inline-flex;align-items:center;
+  padding:0;background:none;box-shadow:none;clip-path:none}
+.s.cr svg{display:block}
+/* 色はページの色ではなく「優勝した大会の色」で固定します。
+   黄色のページでも、赤で優勝した人の王冠は赤いままにするためです。 */
+.s.cr .pl{fill:rgba(255,200,61,.08);stroke:#ffc83d;stroke-width:1;opacity:.75}
+.s.cr .cw,.s.cr .ct{fill:#ffeab0}
+.s.cr.top .pl{fill:rgba(255,59,77,.12);stroke:#ff3b4d}
+.s.cr.top .cw,.s.cr.top .ct{fill:#ff9199}
+.s.cr .ct{font-family:'Jost',sans-serif;font-size:9.5px;font-weight:800}
+.bslot.win .s.cr .pl,.ch .s.cr .pl{opacity:.95}
+.crt{display:inline-flex;align-items:center;gap:6px;color:#ffeab0;
+  font-weight:800;letter-spacing:.02em}
+.crt.top{color:#ff9199}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -429,6 +469,7 @@ body.intro-on{overflow:hidden}
   </div>
 </header>
 
+<div id="provisional"></div>
 <div id="entrybarArea"></div>
 <div class="updated" id="updated"></div>
 
@@ -474,22 +515,21 @@ body.intro-on{overflow:hidden}
 </details>
 
 
-<div class="sect"><span class="en">Two Chances</span><h2>出る日程を選べます</h2><span class="rule"></span></div>
+<div class="sect"><span class="en">Schedule</span><h2>今回の日程</h2><span class="rule"></span></div>
 <div class="card legacy">
-  <p>MIDDLE 部門は、<b>11月と12月の2回あります。</b></p>
+  <p><b>PRIDE with FEST 12月 MIDDLE</b>　12/10(木)〜12/15(火)</p>
   <ul class="twolist">
-    <li><b>PRIDE with FEST 11月 MIDDLE</b>　11/20(金)〜11/25(水)</li>
-    <li><b>PRIDE with FEST 12月 MIDDLE</b>　12/10(木)〜12/15(火)　← このページ</li>
+    <li><b>本戦</b>　12/13(日)〜12/15(火)　毎晩22:00スタート・連日</li>
+    <li><b>決勝・3位決定戦</b>　12/15(火) 22:00〜</li>
   </ul>
-  <p><b>どちらに出るかは選べます。両方に出ていただいてもかまいません。</b><br>
-  エントリーのときに、出たい方（または両方）をお知らせください。</p>
+  <p class="cap">※エントリー人数によって、使う夜の数が変わります。確定は締切後にお知らせします。</p>
 </div>
 
 <div class="sect"><span class="en">LIVE FEST</span><h2>今回は世界大会に重なります</h2><span class="rule"></span></div>
 <div class="card legacy">
   <p>この回は、TikTok LIVEの世界大会 <b>LIVE FEST</b> の期間に開きます。<br>
   日程も、<b>LIVE FESTでいちばん盛り上げたいタイミングに合わせました。</b></p>
-  <p>12/10〜12/15 のラウンドは、<b>20万ダイヤ以上の方が対象</b>と公式から案内が出ています。
+  <p>12/10〜12/15 のラウンドは、<b>TOP 部門の方が対象</b>と公式から案内が出ています。
   MIDDLE 部門の方がポイントの対象に入るかどうかは、<b>世界大会の進み方によって変わります。</b><br>
   <span class="cap">※対象かどうかや、ポイントの数え方は公式のご案内をご確認ください。わからなければ担当にお聞きください</span></p>
 </div>
@@ -543,23 +583,83 @@ body.intro-on{overflow:hidden}
 </div>
 <div id="stickyArea"></div>
 
+<!-- 歴代優勝者の名簿。王冠はこのファイルから出します -->
+<script>document.write('<script src="assets/pride-champions.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>document.write('<script src="assets/pride5-gold-data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>
 const DATA = window.PRIDE3G;
+const SHOW_SEED = !DATA.hideSeeds;   // 当月ダイヤの順位が見えてしまうので、既定では出さない
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
   ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+/* ── 名前の横のTikTokアイコン。タップでその人のTikTokへ飛びます ──
+   リンク先は entrants の user（TikTokのユーザー名）。
+   同じ表示名の人が実在するので、名前ではなく必ず user で合わせること。 */
+const TT = {};
+(DATA.entrants || []).forEach(e => { if (e && e.user) TT[e.name] = e.user; });
+const TTSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.43a2.59 2.59 0 1 1-2.59-2.59c.18 0 .35.02.51.05V9.66a5.73 5.73 0 0 0-.51-.03 5.69 5.69 0 1 0 5.69 5.69V8.87a7.34 7.34 0 0 0 4.28 1.37V7.15a4.28 4.28 0 0 1-3.22-1.33z"/></svg>';
+/* ── 過去にPRIDEで優勝した人の王冠。名前の左の四角（シード番号の跡地）に出ます ── */
+const CR = {};
+(DATA.entrants || []).forEach(e => {
+  if (!e) return;
+  const hit = (window.PRIDE_CHAMPIONS || []).filter(c =>
+    (c.user && e.user) ? (c.user === e.user) : (c.name === e.name));
+  const all = hit.concat(e.crowns || []);
+  if (all.length) CR[e.name] = all;
+});
+const crownDiv  = c => (typeof c === "string") ? (/TOP/i.test(c) ? "TOP" : "MIDDLE")
+                                              : ((c && c.div === "TOP") ? "TOP" : "MIDDLE");
+const crownText = c => (typeof c === "string") ? c
+                     : ((c && c.label) || (((c && c.ev) || "") + " " + crownDiv(c) + " 優勝").trim());
+const crownTip  = name => (CR[name] || []).map(crownText).join(" ／ ");
+const crownRank = name => (CR[name] || []).some(c => crownDiv(c) === "TOP") ? "top" : "mid";
+const crownSVG = n => {
+  const many = n > 1, w = many ? 29 : 20;
+  return '<svg viewBox="0 0 ' + w + ' 20" width="' + w + '" height="20" aria-hidden="true">' +
+    '<path class="pl" d="M3.2 .6H' + (w - .6) + 'V16.8L' + (w - 3.2) + ' 19.4H.6V3.2Z"/>' +
+    '<path class="cw" d="M5 13.3L4.1 5.7L7.4 8.1L10 4.3L12.6 8.1L15.9 5.7L15 13.3Z"/>' +
+    '<rect class="cw" x="4.8" y="14.4" width="10.4" height="1.5"/>' +
+    (many ? '<text class="ct" x="' + (w - 6.2) + '" y="13.9" text-anchor="middle">' + n + '</text>' : "") +
+    '</svg>';
+};
+const crownBox = name => {
+  const c = CR[name];
+  if (!c) return "";
+  return '<span class="s cr ' + crownRank(name) + '" title="' + esc(crownTip(name)) +
+    '">' + crownSVG(c.length) + '</span>';
+};
+const ttIcon = name => {
+  const u = TT[name];
+  if (!u) return "";
+  return '<a class="ttl" href="https://www.tiktok.com/@' + encodeURIComponent(u) +
+    '" target="_blank" rel="noopener noreferrer" title="TikTokをひらく" aria-label="' +
+    esc(name) + 'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '</a>';
+};
+
 function pad(n){ return String(n).padStart(2,"0"); }
 const HAS = !!(DATA.rounds && DATA.rounds.length);
+
+/* ── 仮の山割りバナー（DATA.provisional がある間だけ出る） ── */
+(function(){
+  const p = DATA.provisional;
+  const box = $("provisional");
+  if (!p) { if (box) box.remove(); return; }
+  box.innerHTML = `<div class="prov">
+    <span class="pv-tag">仮</span>
+    <div class="pv-tx"><b>${esc(p.label || "仮の山割り")}です</b>${esc(p.note || "")}
+      ${p.until ? `<br>確定版は <u>${esc(p.until)}</u> に出します。` : ""}</div></div>`;
+  document.title = "【仮】" + document.title;
+})();
 
 /* ---------- hero meta ---------- */
 (function meta(){
   const S = { entry:["エントリー受付中","hot"], live:["開催中","hot"], done:["終了","gold"] }[DATA.status]
           || ["","" ];
   const bits = [];
+  if (DATA.provisional) bits.push('<span class="pill gold">⚠️ ' + ((DATA.provisional.label) || "仮") + '</span>');
   bits.push(`<span class="pill ${S[1]}">${DATA.status==="live"?'<span class="dot"></span>':""}${esc(S[0])}</span>`);
   bits.push(`<span class="pill gold">🏆 決勝 ${esc(DATA.finalLabel)} 22:00</span>`);
   bits.push(`<span class="pill">TikTok LIVE</span>`);
@@ -704,8 +804,8 @@ function countdownInto(root, target){
     return;
   }
   const li = DATA.entrants.map((e, i) =>
-    `<li${i < 3 ? ' class="top3"' : ""}><span class="n">${esc(e.seed != null ? e.seed : i+1)}</span>
-      <span class="nm">${esc(e.name)}</span>${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`).join("");
+    `<li${(SHOW_SEED && i < 3) ? ' class="top3"' : ""}>${crownBox(e.name) || (SHOW_SEED ? `<span class="n">${esc(e.seed != null ? e.seed : i+1)}</span>` : "")}
+      <span class="nm">${esc(e.name)}</span>${ttIcon(e.name)}${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`).join("");
   area.innerHTML = head + `<ul class="elist">${li}</ul>`;
 })();
 

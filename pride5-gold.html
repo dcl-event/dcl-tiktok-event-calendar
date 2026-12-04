@@ -343,16 +343,13 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
 .hplate .edge{position:absolute;left:0;top:0;bottom:0;width:3px}
 .hplate.top .edge{background:linear-gradient(180deg,#ff3b4d,rgba(255,59,77,0))}
 .hplate.mid .edge{background:linear-gradient(180deg,#d9dee8,rgba(217,222,232,0))}
-.hplate .burst{position:absolute;left:-46px;top:50%;width:240px;height:240px;
-  transform:translateY(-50%);pointer-events:none;opacity:.42;
-  background:repeating-conic-gradient(from 0deg,
-    rgba(255,214,120,.7) 0 1.1deg, transparent 1.1deg 12deg);
-  -webkit-mask:radial-gradient(circle, transparent 0 32%, #000 42%, transparent 72%);
-          mask:radial-gradient(circle, transparent 0 32%, #000 42%, transparent 72%);
-  animation:burstspin 34s linear infinite}
-.hplate.mid .burst{background:repeating-conic-gradient(from 0deg,
-    rgba(228,234,244,.65) 0 1.1deg, transparent 1.1deg 12deg)}
-@keyframes burstspin{to{transform:translateY(-50%) rotate(360deg)}}
+/* 肖像の後ろのやわらかい光。線は引かない（放射線は安っぽく見えるため） */
+.hplate .burst{position:absolute;left:-54px;top:50%;width:230px;height:230px;
+  transform:translateY(-50%);pointer-events:none;
+  background:radial-gradient(circle,
+    rgba(255,214,120,.22) 0 26%, rgba(255,200,61,.1) 42%, transparent 68%)}
+.hplate.mid .burst{background:radial-gradient(circle,
+    rgba(228,234,244,.18) 0 26%, rgba(217,222,232,.08) 42%, transparent 68%)}
 .hplate .sheen{position:absolute;top:0;left:-55%;width:38%;height:100%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,245,214,.2),transparent);
   transform:skewX(-18deg);animation:hsheen 2.4s ease-out 1 forwards}
@@ -363,15 +360,29 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
 .hplate.mid .wm{color:rgba(228,234,244,.038)}
 
 .hring{position:relative;flex:none;width:86px;height:86px;display:grid;place-items:center}
+/* 金属の輪。回さない。光の当たり方を固定したほうが金属らしく見える */
 .hrim{position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,#6d4a10,#fff3cf 12%,var(--gold) 26%,#4e340a 48%,
-             #fff3cf 66%,var(--gold) 80%,#6d4a10);
+  background:conic-gradient(from 212deg,#5a3d0c,#8d6214 14%,#fff3cf 27%,var(--gold) 34%,
+             #6b4a10 52%,#3e2a07 63%,#c89a2c 76%,#fff3cf 86%,#7d560f 94%,#5a3d0c);
   -webkit-mask:radial-gradient(circle, transparent 36px, #000 37px);
           mask:radial-gradient(circle, transparent 36px, #000 37px);
-  animation:hrimspin 9s linear infinite;filter:drop-shadow(0 0 14px rgba(255,200,61,.55))}
-.hplate.mid .hrim{background:conic-gradient(from 0deg,#5b606b,#ffffff 12%,#d9dee8 26%,#41454e 48%,
-             #ffffff 66%,#d9dee8 80%,#5b606b);filter:drop-shadow(0 0 14px rgba(217,222,232,.5))}
-@keyframes hrimspin{to{transform:rotate(360deg)}}
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.65))}
+.hplate.mid .hrim{background:conic-gradient(from 212deg,#4a4e57,#767c87 14%,#ffffff 27%,#d9dee8 34%,
+             #565b66 52%,#33363d 63%,#aab0bb 76%,#ffffff 86%,#636874 94%,#4a4e57)}
+/* 細い光が1本だけ、ゆっくり外周をまわる */
+.harc{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,
+    transparent 0 288deg, rgba(255,245,214,.0) 288deg,
+    rgba(255,245,214,.95) 342deg, rgba(255,245,214,0) 360deg);
+  -webkit-mask:radial-gradient(circle, transparent 0 45px, #000 46px 48px, transparent 48px);
+          mask:radial-gradient(circle, transparent 0 45px, #000 46px 48px, transparent 48px);
+  animation:harcspin 7s linear infinite;
+  filter:drop-shadow(0 0 7px rgba(255,220,150,.75))}
+.hplate.mid .harc{background:conic-gradient(from 0deg,
+    transparent 0 288deg, rgba(255,255,255,0) 288deg,
+    rgba(255,255,255,.95) 342deg, rgba(255,255,255,0) 360deg);
+  filter:drop-shadow(0 0 7px rgba(226,233,244,.7))}
+@keyframes harcspin{to{transform:rotate(360deg)}}
 .hring img,.hring .hmono{position:relative;width:70px;height:70px;border-radius:50%;display:block;
   box-shadow:0 0 0 2px rgba(0,0,0,.7), 0 10px 24px rgba(0,0,0,.6)}
 .hring img{object-fit:cover;background:var(--sunk)}
@@ -417,6 +428,9 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
   .hring{width:72px;height:72px}
   .hrim{-webkit-mask:radial-gradient(circle, transparent 29px, #000 30px);
                 mask:radial-gradient(circle, transparent 29px, #000 30px)}
+  .harc{inset:-6px;
+    -webkit-mask:radial-gradient(circle, transparent 0 37px, #000 38px 40px, transparent 40px);
+            mask:radial-gradient(circle, transparent 0 37px, #000 38px 40px, transparent 40px)}
   .hring img,.hring .hmono{width:58px;height:58px}
   .hring .hmono{font-size:22px}
   .hcrown{width:22px;height:15px;top:-10px}
@@ -424,7 +438,7 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
   .hplate .wm{font-size:46px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hrim,.hplate .burst{animation:none}
+  .harc{animation:none}
   .hplate .sheen{display:none}
   .hplate{transition:none}
 }
@@ -1166,7 +1180,7 @@ function countdownInto(root, target){
       <i class="sheen" style="animation-delay:${(0.35 + i * 0.16).toFixed(2)}s"></i>
       <span class="wm" aria-hidden="true">CHAMPION</span>
       ${o.wins.length > 1 ? `<span class="hmult">×${o.wins.length}</span>` : ""}
-      <span class="hring">${CROWN}<i class="hrim"></i>${face(o)}</span>
+      <span class="hring">${CROWN}<i class="hrim"></i><i class="harc"></i>${face(o)}</span>
       <div class="hbody">${rows}<div class="hnm">${esc(o.name)}</div>${tt}</div>
     </article>`;
   };

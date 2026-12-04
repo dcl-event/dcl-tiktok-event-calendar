@@ -195,6 +195,23 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .ch.out{border-color:var(--line);background:transparent;color:var(--muted);opacity:.65}
 .ch.out .t{text-decoration:line-through;text-decoration-thickness:1px}
 .ch.out .s{color:var(--muted)}
+/* ── 顔写真（出場者のチップと、山割りの行）────────────────
+   assets/avatars/<TikTokユーザー名>.webp。無い人は頭文字の丸を出します。 */
+.avw{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 0 0 1.5px rgba(255,200,61,.5), 0 2px 8px rgba(0,0,0,.5)}
+.ch .avw{width:24px;height:24px;margin-left:-4px}
+.bslot .avw{width:28px;height:28px}
+.avw img,.avw .mo{width:100%;height:100%;border-radius:50%;display:block}
+.avw img{object-fit:cover;background:var(--sunk)}
+.avw .mo{display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--gold-lt);
+  background:linear-gradient(160deg,#2b2f41,#14161e)}
+.bslot .avw .mo{font-size:12px}
+.avw.empty{box-shadow:0 0 0 1.5px var(--line);opacity:.35;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 3px,transparent 3px 6px)}
+.ch.out .avw{box-shadow:0 0 0 1.5px var(--line);filter:grayscale(1);opacity:.55}
+.bslot.lose .avw{filter:grayscale(1)}
+.bslot.win .avw{box-shadow:0 0 0 2px var(--gold), 0 0 12px rgba(255,200,61,.5)}
+@media(max-width:480px){.ch .avw{width:22px;height:22px}.bslot .avw{width:26px;height:26px}}
 .survive .outhd{font-size:11.5px;font-weight:700;color:var(--muted);margin:15px 0 9px;
   padding-top:13px;border-top:1px solid var(--line)}
 
@@ -582,6 +599,7 @@ body.intro-on{overflow:hidden}
 <div id="championArea"></div>
 <div class="fight" id="fight"></div>
 <div class="card stepper" id="stepper"></div>
+<div id="surviveArea"></div>
 <div id="bracketArea"></div>
 <div id="cardArea"></div>
 
@@ -704,6 +722,18 @@ const ttIcon = name => {
     esc(name) + 'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '</a>';
 };
 const pad = n => String(n).padStart(2,"0");
+/* ── 顔写真。entrants の user を見て assets/avatars/ から出します ── */
+const avatar = name => {
+  const u = TT[name];
+  const mo = esc(String(name || "?").slice(0, 1));
+  const inner = u
+    ? '<img src="assets/avatars/' + esc(u) + '.webp" alt="" loading="lazy" decoding="async"'
+      + ' onerror="this.outerHTML=\'<span class=&quot;mo&quot;>' + mo + '</span>\'">'
+    : '<span class="mo">' + mo + '</span>';
+  return '<span class="avw">' + inner + '</span>';
+};
+const avatarEmpty = '<span class="avw empty"></span>';
+
 const HAS = !!(DATA.rounds && DATA.rounds.length);
 
 /* 辞退による不戦勝は、見た目だけ「試合前」と同じに揃える */
@@ -906,7 +936,7 @@ if (HAS) {
     area.innerHTML = `<div class="sect"><span class="en">Entrants</span><h2>出場者</h2><span class="rule"></span></div>
       <div class="card survive"><div class="hd"><b>${DATA.entrants.length}</b><span>人が出場します</span></div>
       <div class="chips">${DATA.entrants.map(e =>
-        `<span class="ch">${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${ttIcon(e.name)}</span>`).join("")}</div></div>`;
+        `<span class="ch">${avatar(e.name)}${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${ttIcon(e.name)}</span>`).join("")}</div></div>`;
     return;
   }
   // 敗者を集める
@@ -920,7 +950,7 @@ if (HAS) {
   const alive = all.filter(e => !out.has(e.name));
   const dead  = all.filter(e =>  out.has(e.name));
   const chip = (e, cls) =>
-    `<span class="ch ${cls}">${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${ttIcon(e.name)}</span>`;
+    `<span class="ch ${cls}">${avatar(e.name)}${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${ttIcon(e.name)}</span>`;
   area.innerHTML = `<div class="sect"><span class="en">Survivors</span><h2>勝ち上がり</h2><span class="rule"></span></div>
     <div class="card survive">
       <div class="hd"><b>${alive.length}</b><span>人が残っています</span></div>
@@ -945,7 +975,7 @@ if (HAS) {
     if (decided) cls += isWin ? " win" : ((p && p.withdrew) ? " wd" : " lose");
     const crown = (decided && isWin) ? '<span class="k">👑</span>' : "";
     const sq = (p && crownBox(p.name)) || `<span class="s">${esc(seed)}</span>`;
-    return `<div class="${cls}">${sq}
+    return `<div class="${cls}">${p ? avatar(p.name) : avatarEmpty}${sq}
       <span class="n">${name}</span>${p ? ttIcon(p.name) : ""}${crown}</div>`;
   };
   const cols = HAS

@@ -210,8 +210,8 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
   margin:0;padding:6px 2px 16px;list-style:none;
   scrollbar-width:none;-ms-overflow-style:none}
 .edeck-rail::-webkit-scrollbar{display:none}
-@media(prefers-reduced-motion:reduce){.edeck-rail{scroll-behavior:auto}}
-.ecard{position:relative;flex:0 0 auto;width:170px;min-height:198px;
+@media(prefers-reduced-motion:reduce){.edeck-rail{scroll-behavior:auto}.ecard .erim{animation:none}}
+.ecard{position:relative;flex:0 0 auto;width:170px;min-height:244px;
   scroll-snap-align:start;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
   padding:20px 14px 16px;border-radius:16px;
@@ -239,6 +239,21 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
 .ecard .ett b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .ecard .ett:hover{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
 .ecard .ett:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* カードの顔写真。金の輪はゆっくり回ります */
+.ecard .eav{position:relative;width:76px;height:76px;display:grid;place-items:center;flex:none}
+.ecard .erim{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,#6d4a10,#ffeab0 14%,var(--gold) 27%,#5d3f0d 48%,
+             #ffeab0 68%,var(--gold) 80%,#6d4a10);
+  -webkit-mask:radial-gradient(circle, transparent 32px, #000 33px);
+          mask:radial-gradient(circle, transparent 32px, #000 33px);
+  animation:erimspin 11s linear infinite;filter:drop-shadow(0 0 8px rgba(255,200,61,.3))}
+@keyframes erimspin{to{transform:rotate(360deg)}}
+.ecard .eav img,.ecard .eav .emono{position:relative;width:64px;height:64px;border-radius:50%;display:block;
+  box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 7px 18px rgba(0,0,0,.55)}
+.ecard .eav img{object-fit:cover;background:var(--sunk)}
+.ecard .eav .emono{display:grid;place-items:center;
+  background:linear-gradient(160deg,#242737,#14161e);
+  font-size:23px;font-weight:800;color:var(--gold-lt)}
 .edeck-bar{display:flex;align-items:center;gap:12px}
 .edeck-dots{display:flex;align-items:center;gap:5px;flex:1;flex-wrap:wrap}
 .edeck-dots i{width:5px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);
@@ -254,7 +269,12 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
 .edeck-nav button:disabled{opacity:.28;cursor:default}
 .edeck-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:480px){
-  .ecard{width:152px;min-height:186px;padding:18px 12px 14px}
+  .ecard{width:152px;min-height:226px;padding:16px 12px 14px}
+  .ecard .eav{width:66px;height:66px}
+  .ecard .erim{-webkit-mask:radial-gradient(circle, transparent 27px, #000 28px);
+                       mask:radial-gradient(circle, transparent 27px, #000 28px)}
+  .ecard .eav img,.ecard .eav .emono{width:56px;height:56px}
+  .ecard .eav .emono{font-size:20px}
   .ecard .enm{font-size:14px}
   .edeck-nav{display:none}
 }
@@ -827,6 +847,9 @@ function countdownInto(root, target){
   // 山割り図はリスナー向けページに一本化してある（同じデータを読むので常に同期）
   let html = `<div class="linkbox">
        <a href="pride5-gold-bracket.html"><span>⚔️ 山割り・対戦表 — リスナーさんにそのまま配れるページ</span></a>
+     </div>
+     <div class="linkbox" style="margin-top:10px">
+       <a href="pride-hall.html"><span>🏆 殿堂入り — これまでの王者</span></a>
      </div>`;
   // ルールガイドPDF（pride5-gold-guide.pdf）へのリンクは外してあります。
   // ファイルを作っていなくて404になっていたため（2026-11-25 福本判断）。
@@ -868,7 +891,15 @@ function countdownInto(root, target){
            rel="noopener noreferrer" aria-label="${esc(e.name)}さんのTikTokをひらく">${TTSVG}<b>@${esc(u)}</b></a>`
       : "";
     const cr = crownBox(e.name);
+    const mono = esc((e.name || "?").slice(0, 1));
+    /* 顔写真は assets/avatars/<TikTokユーザー名>.webp。
+       無い人（新しく入った人など）は頭文字の丸を出します。 */
+    const face = u
+      ? `<img src="assets/avatars/${esc(u)}.webp" alt="" loading="lazy" decoding="async"
+           onerror="this.outerHTML='<span class=\'emono\'>${mono}</span>'">`
+      : `<span class="emono">${mono}</span>`;
     return `<li class="ecard">${cr ? `<span class="ecr">${cr}</span>` : ""}
+      <span class="eav"><i class="erim"></i>${face}</span>
       <span class="eeye">Entry</span>
       <span class="enm">${esc(e.name)}</span>
       ${tt}${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`;

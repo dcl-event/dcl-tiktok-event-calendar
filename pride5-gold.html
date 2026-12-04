@@ -201,6 +201,64 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
   border:1px solid rgba(217,222,232,.45);color:var(--gold-lt);background:var(--gold-soft)}
 .elist li.top3 .n{color:var(--gold)}
 
+/* ── 出場者カード（横にスライドする選手カード）────────────────
+   並びはデータ順ですが、順位に見えないよう番号は出していません
+   （hideSeeds と同じ理由＝当月ダイヤの順が分かってしまうため）。 */
+.edeck{position:relative}
+.edeck-rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  margin:0;padding:6px 2px 16px;list-style:none;
+  scrollbar-width:none;-ms-overflow-style:none}
+.edeck-rail::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.edeck-rail{scroll-behavior:auto}}
+.ecard{position:relative;flex:0 0 auto;width:170px;min-height:198px;
+  scroll-snap-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+  padding:20px 14px 16px;border-radius:16px;
+  background:linear-gradient(170deg,var(--panel2),var(--panel) 62%);
+  border:1px solid var(--line-lt);box-shadow:0 10px 26px rgba(0,0,0,.45);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.ecard::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 44%)}
+.ecard::after{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
+.ecard:hover,.ecard:focus-within{transform:translateY(-3px);
+  border-color:var(--gold-soft);box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.ecard .eeye{font-family:'Jost',sans-serif;font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted)}
+.ecard .enm{font-weight:800;font-size:15px;line-height:1.5;text-align:center;
+  text-wrap:balance;word-break:break-word;color:var(--ink)}
+.ecard .ecr{position:absolute;top:11px;left:11px}
+.ecard .ett{display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  padding:5px 11px;border-radius:999px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:11px;font-weight:700;
+  color:var(--ink-dim);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ecard .ett svg{width:11px;height:11px;fill:currentColor;flex:none}
+.ecard .ett b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ecard .ett:hover{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.ecard .ett:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.edeck-bar{display:flex;align-items:center;gap:12px}
+.edeck-dots{display:flex;align-items:center;gap:5px;flex:1;flex-wrap:wrap}
+.edeck-dots i{width:5px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);
+  transition:width .2s ease,background .2s ease}
+.edeck-dots i.on{width:17px;background:var(--gold)}
+.edeck-count{font-family:'Jost',sans-serif;font-size:11.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.edeck-nav{display:flex;gap:6px}
+.edeck-nav button{width:30px;height:30px;border-radius:9px;cursor:pointer;
+  display:grid;place-items:center;font-size:15px;line-height:1;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-lt);color:var(--ink-dim)}
+.edeck-nav button:hover:not(:disabled){background:rgba(255,255,255,.12);color:#fff}
+.edeck-nav button:disabled{opacity:.28;cursor:default}
+.edeck-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){
+  .ecard{width:152px;min-height:186px;padding:18px 12px 14px}
+  .ecard .enm{font-size:14px}
+  .edeck-nav{display:none}
+}
+
 /* ── format table (entry phase) ── */
 .fmt{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.fmt-t{border-collapse:collapse;width:100%;min-width:430px;font-size:12.5px}
@@ -803,10 +861,79 @@ function countdownInto(root, target){
        </div>`;
     return;
   }
-  const li = DATA.entrants.map((e, i) =>
-    `<li${(SHOW_SEED && i < 3) ? ' class="top3"' : ""}>${crownBox(e.name) || (SHOW_SEED ? `<span class="n">${esc(e.seed != null ? e.seed : i+1)}</span>` : "")}
-      <span class="nm">${esc(e.name)}</span>${ttIcon(e.name)}${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`).join("");
-  area.innerHTML = head + `<ul class="elist">${li}</ul>`;
+  const cards = DATA.entrants.map(e => {
+    const u = TT[e.name];
+    const tt = u
+      ? `<a class="ett" href="https://www.tiktok.com/@${encodeURIComponent(u)}" target="_blank"
+           rel="noopener noreferrer" aria-label="${esc(e.name)}さんのTikTokをひらく">${TTSVG}<b>@${esc(u)}</b></a>`
+      : "";
+    const cr = crownBox(e.name);
+    return `<li class="ecard">${cr ? `<span class="ecr">${cr}</span>` : ""}
+      <span class="eeye">Entry</span>
+      <span class="enm">${esc(e.name)}</span>
+      ${tt}${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`;
+  }).join("");
+
+  area.innerHTML = head + `
+    <div class="edeck">
+      <ul class="edeck-rail" id="edeckRail" tabindex="0" aria-label="出場者">${cards}</ul>
+      <div class="edeck-bar">
+        <div class="edeck-dots" id="edeckDots" aria-hidden="true"></div>
+        <span class="edeck-count" id="edeckCount"></span>
+        <div class="edeck-nav">
+          <button type="button" id="edeckPrev" aria-label="前の出場者">‹</button>
+          <button type="button" id="edeckNext" aria-label="次の出場者">›</button>
+        </div>
+      </div>
+    </div>`;
+
+  /* ── スライドの操作 ── */
+  const rail = $("edeckRail"), dots = $("edeckDots"),
+        cnt = $("edeckCount"), prev = $("edeckPrev"), next = $("edeckNext");
+  if (!rail) return;
+  const items = [...rail.children];
+  dots.innerHTML = items.map(() => "<i></i>").join("");
+  const marks = [...dots.children];
+
+  const current = () => {
+    /* 端では必ず最初／最後を返す。カードを中央で止める作りなので、
+       いちばん近いカードで判定すると左端でも2枚目が選ばれてしまうため。 */
+    if (rail.scrollLeft <= 2) return 0;
+    if (rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2) return items.length - 1;
+    const mid = rail.scrollLeft + rail.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    items.forEach((el, i) => {
+      const c = el.offsetLeft + el.offsetWidth / 2;
+      const d = Math.abs(c - mid);
+      if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  };
+  const paint = () => {
+    const i = current();
+    marks.forEach((m, k) => m.classList.toggle("on", k === i));
+    cnt.textContent = (i + 1) + " / " + items.length;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+  };
+  const go = d => {
+    const i = Math.min(items.length - 1, Math.max(0, current() + d));
+    const el = items[i];
+    rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2 });
+  };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  rail.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowRight") { ev.preventDefault(); go(1); }
+    if (ev.key === "ArrowLeft")  { ev.preventDefault(); go(-1); }
+  });
+  let t = null;
+  rail.addEventListener("scroll", () => {
+    if (t) cancelAnimationFrame(t);
+    t = requestAnimationFrame(paint);
+  }, { passive: true });
+  window.addEventListener("resize", paint);
+  paint();
 })();
 
 /* ── OPENING（入場演出）── */

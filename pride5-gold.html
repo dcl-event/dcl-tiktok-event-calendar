@@ -279,6 +279,74 @@ details.rules[open]>summary::after{transform:rotate(180deg)}
   .edeck-nav{display:none}
 }
 
+/* ── 殿堂入り ──────────────────────────────────────────────
+   歴代優勝者 assets/pride-champions.js を読んで出します。
+   大会が終わって名簿に1行足せば、ここも自動で増えます。 */
+.hall{position:relative;overflow:hidden;border-radius:20px;padding:26px 18px 22px;
+  background:
+    radial-gradient(620px 220px at 50% -30%, rgba(255,200,61,.22), rgba(255,200,61,0) 70%),
+    linear-gradient(170deg,#1a1915,#0d0f14 72%);
+  border:1px solid rgba(255,200,61,.38);
+  box-shadow:0 20px 54px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,221,138,.16)}
+.hall-hd{text-align:center;margin-bottom:20px}
+.hall-hd .en{font-family:'Jost',sans-serif;font-size:10px;font-weight:700;letter-spacing:.4em;
+  text-transform:uppercase;color:var(--gold-lt);opacity:.78}
+.hall-hd .jp{font-family:"Noto Serif JP",serif;font-weight:900;
+  font-size:clamp(20px,5.6vw,27px);letter-spacing:.26em;margin:.22em 0 0;
+  background:linear-gradient(180deg,#fff6d8 6%,var(--gold) 44%,#8d5f13 78%,#ffeab0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,200,61,.4))}
+.hall-hd .ln{height:2px;margin:12px auto 10px;max-width:190px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hall-hd p{margin:0;font-size:12.5px;color:var(--ink-dim)}
+.hplates{display:flex;flex-direction:column;gap:11px}
+.hgrp{font-family:'Jost',sans-serif;font-size:10px;font-weight:700;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);margin:16px 0 -2px;padding-left:2px}
+.hgrp:first-child{margin-top:0}
+.hplate{position:relative;display:flex;align-items:center;gap:14px;overflow:hidden;
+  padding:14px 16px;border-radius:15px;
+  background:linear-gradient(150deg,var(--panel2),var(--panel) 68%);
+  border:1px solid var(--line-lt);box-shadow:0 10px 26px rgba(0,0,0,.45);
+  transition:transform .18s ease,border-color .18s ease}
+.hplate:hover{transform:translateY(-2px);border-color:rgba(255,200,61,.45)}
+.hplate::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.hplate.top::after{background:linear-gradient(180deg,#ff3b4d,rgba(255,59,77,0))}
+.hplate.mid::after{background:linear-gradient(180deg,#d9dee8,rgba(217,222,232,0))}
+.hring{position:relative;flex:none;width:72px;height:72px;display:grid;place-items:center}
+.hrim{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,#6d4a10,#ffeab0 14%,var(--gold) 27%,#5d3f0d 48%,
+             #ffeab0 68%,var(--gold) 80%,#6d4a10);
+  -webkit-mask:radial-gradient(circle, transparent 30px, #000 31px);
+          mask:radial-gradient(circle, transparent 30px, #000 31px);
+  animation:hrimspin 11s linear infinite;filter:drop-shadow(0 0 8px rgba(255,200,61,.3))}
+.hplate.mid .hrim{background:conic-gradient(from 0deg,#5b606b,#f4f7fb 14%,#d9dee8 27%,#4a4f59 48%,
+             #f4f7fb 68%,#d9dee8 80%,#5b606b);filter:drop-shadow(0 0 8px rgba(217,222,232,.28))}
+@keyframes hrimspin{to{transform:rotate(360deg)}}
+.hring img,.hring .hmono{position:relative;width:60px;height:60px;border-radius:50%;display:block;
+  box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 7px 18px rgba(0,0,0,.55)}
+.hring img{object-fit:cover;background:var(--sunk)}
+.hring .hmono{display:grid;place-items:center;background:linear-gradient(160deg,#242737,#14161e);
+  font-family:"Noto Serif JP",serif;font-weight:900;font-size:22px;color:var(--gold-lt)}
+.hbody{min-width:0;flex:1}
+.hev{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.httl{display:inline-block;margin:3px 0 2px;padding:3px 10px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.hplate.top .httl{color:#ffc3c9;border:1px solid rgba(255,59,77,.42);background:rgba(255,59,77,.11)}
+.hplate.mid .httl{color:#eef2f8;border:1px solid rgba(217,222,232,.4);background:rgba(217,222,232,.09)}
+.hnm{font-size:17px;font-weight:800;line-height:1.42;word-break:break-word;color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.6), 0 0 22px rgba(255,200,61,.2)}
+.hmult{position:absolute;top:12px;right:14px;font-family:'Jost',sans-serif;font-size:10.5px;
+  font-weight:800;letter-spacing:.1em;color:var(--gold-lt);padding:2px 8px;border-radius:999px;
+  border:1px solid rgba(255,200,61,.45);background:var(--gold-soft)}
+@media(max-width:480px){
+  .hring{width:62px;height:62px}
+  .hrim{-webkit-mask:radial-gradient(circle, transparent 25px, #000 26px);
+                mask:radial-gradient(circle, transparent 25px, #000 26px)}
+  .hring img,.hring .hmono{width:52px;height:52px}
+  .hnm{font-size:15.5px}
+}
+@media(prefers-reduced-motion:reduce){.hrim{animation:none}.hplate{transition:none}}
+
 /* ── format table (entry phase) ── */
 .fmt{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.fmt-t{border-collapse:collapse;width:100%;min-width:430px;font-size:12.5px}
@@ -655,6 +723,8 @@ body.intro-on{overflow:hidden}
   今回の<b>王者を決めます。</b></p>
 </div>
 
+<div id="hallArea"></div>
+
 <p class="note" id="note"></p>
 
 <footer>DeNA Creator Links — PRIDE with FEST</footer>
@@ -847,9 +917,6 @@ function countdownInto(root, target){
   // 山割り図はリスナー向けページに一本化してある（同じデータを読むので常に同期）
   let html = `<div class="linkbox">
        <a href="pride5-gold-bracket.html"><span>⚔️ 山割り・対戦表 — リスナーさんにそのまま配れるページ</span></a>
-     </div>
-     <div class="linkbox" style="margin-top:10px">
-       <a href="pride-hall.html"><span>🏆 殿堂入り — これまでの王者</span></a>
      </div>`;
   // ルールガイドPDF（pride5-gold-guide.pdf）へのリンクは外してあります。
   // ファイルを作っていなくて404になっていたため（2026-11-25 福本判断）。
@@ -972,6 +1039,60 @@ function countdownInto(root, target){
   }, { passive: true });
   window.addEventListener("resize", paint);
   paint();
+})();
+
+/* ── 殿堂入り（歴代優勝者）──────────────────────────────── */
+(function hall(){
+  const area = $("hallArea");
+  if (!area) return;
+  const LIST = window.PRIDE_CHAMPIONS || [];
+  if (!LIST.length) { area.remove(); return; }
+
+  /* 同じ人が2回以上勝っていたら1枚にまとめる。
+     突合はTikTokのユーザー名が分かる人はそれで、分からない人は名前で。 */
+  const byKey = new Map();
+  LIST.forEach(c => {
+    const key = c.user ? "u:" + c.user : "n:" + c.name;
+    if (!byKey.has(key)) byKey.set(key, { name: c.name, user: c.user, div: c.div, wins: [] });
+    const o = byKey.get(key);
+    o.wins.push(c); o.name = c.name;
+    if (c.div === "TOP") o.div = "TOP";
+  });
+  const champs = [...byKey.values()];
+
+  const face = o => {
+    const mono = esc((o.name || "?").slice(0, 1));
+    return o.user
+      ? `<img src="assets/avatars/${esc(o.user)}.webp" alt="" loading="lazy" decoding="async"
+           onerror="this.outerHTML='<span class=\'hmono\'>${mono}</span>'">`
+      : `<span class="hmono">${mono}</span>`;
+  };
+  const plate = o => {
+    const cls = o.div === "TOP" ? "top" : "mid";
+    const rows = o.wins.map(w =>
+      `<div class="hev">${esc(w.ev || "")}</div>
+       <div><span class="httl">${esc(w.ttl || w.label || "優勝")}</span></div>`).join("");
+    return `<article class="hplate ${cls}">
+      ${o.wins.length > 1 ? `<span class="hmult">×${o.wins.length}</span>` : ""}
+      <span class="hring"><i class="hrim"></i>${face(o)}</span>
+      <div class="hbody">${rows}<div class="hnm">${esc(o.name)}</div></div>
+    </article>`;
+  };
+  const grp = (label, items) => items.length
+    ? `<div class="hgrp">${label}</div><div class="hplates">${items.map(plate).join("")}</div>` : "";
+
+  area.innerHTML = `
+    <div class="sect"><span class="en">Hall of Fame</span><h2>殿堂入り</h2><span class="rule"></span></div>
+    <div class="hall">
+      <div class="hall-hd">
+        <div class="en">Hall of Fame</div>
+        <div class="jp">歴代王者</div>
+        <div class="ln"></div>
+        <p>この大会で、一度でも頂点に立った ${champs.length} 人。</p>
+      </div>
+      ${grp("🔴 TOP", champs.filter(c => c.div === "TOP"))}
+      ${grp("🟡 MIDDLE", champs.filter(c => c.div !== "TOP"))}
+    </div>`;
 })();
 
 /* ── OPENING（入場演出）── */

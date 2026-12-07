@@ -789,8 +789,8 @@ body.intro-on{overflow:hidden}
 <div class="sect"><span class="en">Rules</span><h2>大会ルール</h2><span class="rule"></span></div>
 <div class="rulekeys">
   <div class="rk"><span class="ic">⚔️</span><b>一本勝負</b><span class="s">負けたら終わり</span></div>
-  <div class="rk hot"><span class="ic">🏆</span><b>決勝は3回勝負</b><span class="s">2回勝った方が優勝</span></div>
-  <div class="rk"><span class="ic">🥉</span><b>3位決定戦あり</b><span class="s">準決勝で負けたおふたり</span></div>
+  <div class="rk hot"><span class="ic">🏆</span><b>決勝は3回勝負</b><span class="s">先に2回勝った方が優勝</span></div>
+  <div class="rk hot"><span class="ic">🥉</span><b>3位決定戦も3回勝負</b><span class="s">先に2回勝った方が3位</span></div>
   <div class="rk"><span class="ic">🥊</span><b>グローブ2個まで</b><span class="s">他のアイテムは不可</span></div>
   <div class="rk"><span class="ic">🕙</span><b>毎晩22:00</b><span class="s">5分で枠が立たないと不戦敗</span></div>
   <!-- 🔴 9名なので1回戦に3人バトルが1枠ある。8名になったらこのタイルは消す（2026-12-07） -->
@@ -805,8 +805,8 @@ body.intro-on{overflow:hidden}
            おどぎさんが出られず8名になったら、この項目ごと消すこと。 -->
       <li><b>今回は1回戦の1枠だけ、3人でのコラボバトルです。</b>この試合は3人で戦って、
         <b>いちばん上の1人だけが準決勝に上がります</b>。あとのおふたりはここで終了です</li>
-      <li><b>決勝は3回勝負。そのうち2回勝った方が優勝</b>です</li>
-      <li><b>3位決定戦をやります。</b>こちらも3回勝負で、2回勝った方が3位です</li>
+      <li><b>決勝は3回勝負。先に2回勝った方が優勝</b>です</li>
+      <li><b>3位決定戦も3回勝負。</b>先に2回勝った方が3位です</li>
       <li>3位決定戦は<b>準決勝で敗れたおふたり</b>が、決勝の前に戦います</li>
       <li>それ以外の試合は<b>一本勝負</b>。1回負けたら終わりです</li>
       <li>勝敗は<b>バトルスコアが高い方</b>が勝ち</li>
@@ -985,7 +985,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
   bits.push(`<span class="pill ${S[1]}">${DATA.status==="live"?'<span class="dot"></span>':""}${esc(S[0])}</span>`);
   bits.push(`<span class="pill gold">🏆 決勝 ${esc(DATA.finalLabel)} 22:00</span>`);
   bits.push(`<span class="pill">TikTok LIVE</span>`);
-  bits.push(`<span class="pill">決勝は3回勝負</span>`);
+  bits.push(`<span class="pill">決勝・3位決定戦は3回勝負</span>`);
   bits.push(`<span class="pill">3位決定戦あり</span>`);
   bits.push(`<span class="pill">連日開催</span>`);
   $("metarow").innerHTML = bits.join("");
@@ -1082,7 +1082,7 @@ function countdownInto(root, target){
   if (DATA.status === "entry") {
     box.innerHTML = `<div class="lb">Tournament</div>
       <div class="big">決勝は ${esc(DATA.finalLabel)} 22:00</div>
-      <div class="sub">試合はすべて22:00スタート、<b>連日開催（中日なし）</b>。試合は一本勝負。<b>決勝と3位決定戦だけ3回勝負</b>で、2回勝った方が勝ちです。<br>
+      <div class="sub">試合はすべて22:00スタート、<b>連日開催（中日なし）</b>。試合は一本勝負。<b>決勝と3位決定戦だけ3回勝負</b>で、先に2回勝った方が勝ちです。<br>
         何回戦やるかはエントリー人数で決まります（決勝の日だけ固定）。</div>`;
     return;
   }

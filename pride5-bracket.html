@@ -840,7 +840,7 @@ if (HAS) {
   else b.push('<span class="pill hot">' + ((DATA.nights && DATA.nights[0]) || "") + ' 開幕</span>');
   b.push('<span class="pill gold">🏆 決勝 ' + (DATA.finalLabel || "") + ' 22:00</span>');
   b.push('<span class="pill">TikTok LIVE</span>');
-  b.push('<span class="pill">決勝は3回勝負</span>');
+  b.push('<span class="pill">決勝・3位決定戦は3回勝負</span>');
   b.push('<span class="pill">3位決定戦あり</span>');
   b.push('<span class="pill">連日開催</span>');
   $("metarow").innerHTML = b.join("");
@@ -864,7 +864,7 @@ if (HAS) {
       <div class="big">対戦カードは ${esc(DATA.announceDate || "")} 公開</div>
       <div class="sub">出場者が決まりしだい、ここに1回戦の全カードが出ます。<br>
         決勝は <b style="color:#fff">${esc(DATA.finalLabel || "")} 22:00</b>。試合はすべて22:00スタート、<b style="color:#fff">連日開催（中日なし）</b>。<br>
-        試合は<b style="color:#fff">一本勝負</b>。<b style="color:#fff">決勝と3位決定戦だけ3回勝負</b>で、2回勝った方が勝ちです。</div></div>`;
+        試合は<b style="color:#fff">一本勝負</b>。<b style="color:#fff">決勝と3位決定戦だけ3回勝負</b>で、先に2回勝った方が勝ちです。</div></div>`;
     return;
   }
   if (NRI < 0) { box.remove(); return; }   // 優勝表示は championArea に一本化

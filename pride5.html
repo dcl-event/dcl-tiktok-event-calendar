@@ -795,6 +795,24 @@ body.intro-on{overflow:hidden}
 .nbout.three .ntt{font-size:9px;padding:3px 5px;gap:3px}
 .nbout.three .ntt svg{width:9px;height:9px}
 .nbout.three .nnm{font-size:12px}
+
+/* ── くわしいルール：文字がぎゅうぎゅうで読む気にならない、という指摘の直し（2026-12-07）
+   1項目を「太い1行＋その下に説明」の2段にして、行間と項目の間隔を広げた ── */
+.rbody{padding:2px 16px 20px}
+.rsec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.rsec:first-child{margin-top:8px;padding-top:0;border-top:0}
+.rsec .rh{font-weight:800;font-size:12.5px;letter-spacing:.04em;margin-bottom:14px;padding-left:10px;
+  border-left:3px solid var(--blood);color:var(--gold-lt)}
+.rsec ul{margin:0;padding:0;list-style:none;display:grid;gap:15px}
+.rsec li{position:relative;padding-left:17px;margin:0}
+.rsec li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--gold);opacity:.7}
+.rsec li b{display:block;color:#fff;font-size:13.5px;font-weight:800;line-height:1.65}
+.rsec li .d{display:block;margin-top:4px;color:var(--ink-dim);font-size:12.5px;line-height:1.9}
+.rsec li.pp{padding-left:0;color:var(--muted);font-size:11.5px;line-height:1.85;margin-top:4px}
+.rsec li.pp::before{display:none}
+.rnote{margin:22px 0 0;padding:14px 15px;border:1px dashed var(--line-lt);border-radius:10px;
+  font-size:12.5px;line-height:1.95;color:var(--muted)}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -847,46 +865,37 @@ body.intro-on{overflow:hidden}
   <div class="rk hot"><span class="ic">🥉</span><b>3位決定戦も3回勝負</b><span class="s">先に2回勝った方が3位</span></div>
   <div class="rk"><span class="ic">🥊</span><b>グローブ2個まで</b><span class="s">他のアイテムは不可</span></div>
   <div class="rk"><span class="ic">🕙</span><b>毎晩22:00</b><span class="s">5分で枠が立たないと不戦敗</span></div>
+  <div class="rk"><span class="ic">📸</span><b>勝ったらスクショ</b><span class="s">マネージャーにLINEで送る</span></div>
   <!-- 🔴 9名なので1回戦に3人バトルが1枠ある。8名になったらこのタイルは消す（2026-12-07） -->
   <div class="rk hot"><span class="ic">👥</span><b>3人バトルは1人だけ</b><span class="s">勝った1人が準決勝へ</span></div>
 </div>
 <details class="rules">
   <summary>くわしいルールを開く</summary>
   <div class="rbody">
-    <div class="rsec"><div class="rh">形式</div><ul>
-      <li><b>1vs1の勝ち抜き制。</b>負けたらそこで終了</li>
-      <!-- 🔴 9名になったため、1回戦の1枠だけ3人のコラボバトルにしている（2026-12-07）。
-           おどぎさんが出られず8名になったら、この項目ごと消すこと。 -->
-      <li><b>今回は1回戦の1枠だけ、3人でのコラボバトルです。</b>この試合は3人で戦って、
-        <b>いちばん上の1人だけが準決勝に上がります</b>。あとのおふたりはここで終了です</li>
-      <li><b>決勝は3回勝負。先に2回勝った方が優勝</b>です</li>
-      <li><b>3位決定戦も3回勝負。</b>先に2回勝った方が3位です</li>
-      <li>3位決定戦は<b>準決勝で敗れたおふたり</b>が、決勝の前に戦います</li>
-      <li>それ以外の試合は<b>一本勝負</b>。1回負けたら終わりです</li>
-      <li>勝敗は<b>バトルスコアが高い方</b>が勝ち</li>
-      <li><b>招待制</b>。今回ご案内した方が参加対象です</li>
-      <li>何回戦やるかは<b>エントリー人数で決まる</b>（決勝は<b id="ruleFinal">12/15(火)</b>固定）</li>
+    <div class="rsec"><div class="rh">当日やること</div><ul>
+      <li><b>22:00に枠を立てる</b><span class="d">試合はすべて22:00スタートです。連日あるので、勝ち進んだ夜はすべて配信してください。</span></li>
+      <li><b>5分すぎても枠がないと不戦敗</b><span class="d">22:05を過ぎて枠が立っていない場合、その試合は負けになります。</span></li>
+      <li><b>勝ったらスクショをマネージャーに送る</b><span class="d">勝ったことがわかる画面をLINEで送ってください。こちらで結果を記録します。</span></li>
+    </ul></div>
+    <div class="rsec"><div class="rh">勝ち方</div><ul>
+      <li><b>バトルスコアが高い方が勝ち</b><span class="d">試合のあいだに積み上がったスコアで決まります。</span></li>
+      <li><b>ふつうの試合は一本勝負</b><span class="d">1回負けたらそこで終わりです。</span></li>
+      <li><b>決勝と3位決定戦だけ3回勝負</b><span class="d">先に2回勝った方が勝ちです。3位決定戦は、準決勝で負けたおふたりが決勝の前に戦います。</span></li>
+      <li><b>1回戦の1枠だけ3人のコラボバトル</b><span class="d">3人で戦って、いちばん上の1人だけが準決勝に上がります。あとのおふたりはここで終了です。</span></li>
     </ul></div>
     <div class="rsec"><div class="rh">アイテム</div><ul>
-      <li><b>使えるのはグローブだけ。1試合2個まで</b></li>
-      <li><b>それ以外のアイテムは使えません</b></li>
-      <li>連日開催で<b>アイテムを集める中日がない</b>ため、今回から全員おなじ条件にしています</li>
+      <li><b>使えるのはグローブだけ</b><span class="d">1試合2個まで。それ以外のアイテムは使えません。</span></li>
+      <li><b>配分を考えて使ってください</b><span class="d">勝ち進むほど試合が増えます。連日開催でアイテムを集める中日がないので、今回は全員おなじ条件です。</span></li>
     </ul></div>
-    <div class="rsec"><div class="rh">試合の進め方</div><ul>
-      <li>試合はすべて<b>22:00〜</b>スタート</li>
-      <li><b>開始5分を過ぎて枠が立たない場合は不戦敗</b>になります</li>
-      <li>勝った方は<b>結果のスクショをLINEで送ってください</b></li>
-      <li><b>連日開催です。中日はありません。</b>決勝 12/15(火) から連日で遡って、必要な夜だけ使います（12/10〜12/15 のうち、人数ぶんの夜）</li>
-      <li><b>12月のうちに終わります。</b>年をまたぎません</li>
-      <li>グローブは<b>1試合2個まで</b>。勝ち進むほど試合が増えるので、配分を考えて使ってください</li>
-      <li>日程の個別調整はできません。勝ち進んだ場合に候補の夜すべて配信できる方だけご参加ください</li>
-      <li><b>やむを得ない事情でその夜に配信できない場合、その試合は不戦勝になります。</b>出場者それぞれのご都合をおさえたうえで組んでいるためです</li>
-      <li>出場枠が<b>「？」のまま埋まらなかった場合</b>、その試合も不戦勝になります</li>
+    <div class="rsec"><div class="rh">出場と日程</div><ul>
+      <li><b>招待制です</b><span class="d">今回ご案内した方が参加対象です。</span></li>
+      <li><b>日程の個別調整はできません</b><span class="d">本戦は12/13(日)〜12/15(火)。出場者それぞれのご都合をおさえたうえで組んでいます。</span></li>
+      <li><b>その夜に配信できない場合は不戦敗になります</b><span class="d">やむを得ない事情のときは、できるだけ早くマネージャーにご連絡ください。</span></li>
+      <li><b>12月のうちに終わります</b><span class="d">年をまたぎません。</span></li>
     </ul></div>
     <div class="rsec"><div class="rh">賞</div><ul>
-      <li><b>優勝・準優勝・3位のお三方にトロフィー</b>をお渡しします</li>
-      <li>3位は<b>3位決定戦に勝った方</b>です</li>
-      <li>🎁 <b>今回かぎりの賞</b>です。LIVE FESTにエントリーされている方が優勝された場合、<b>JTBトラベルギフト 5万円分</b>をお贈りします</li>
+      <li><b>優勝・準優勝・3位のお三方にトロフィー</b><span class="d">3位は3位決定戦に勝った方です。</span></li>
+      <li><b>優勝された方に旅行券5万円分</b><span class="d">JTBトラベルギフトです。世界大会に重なるこの2回だけの、今回かぎりの賞です。LIVE FESTにエントリーされている方が優勝された場合にかぎります。</span></li>
       <li class="pp">景品の発送のため、入賞された方の氏名・住所・電話番号など発送に必要な情報を株式会社JTBに提供し、同社から直接発送いたします。エントリーをもってご同意いただいたものとさせていただきます</li>
     </ul></div>
     <p class="rnote"><b>ルールは途中で変わることがあります。</b>

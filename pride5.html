@@ -689,6 +689,62 @@ body.intro-on{overflow:hidden}
 .crt{display:inline-flex;align-items:center;gap:6px;color:#ffeab0;
   font-weight:800;letter-spacing:.02em}
 .crt.top{color:#ff9199}
+
+/* ══ 文章をやめてボックスにした部分（2026-12-07）══════════════════════
+   日程・世界大会・ルールの要点・山割りへの導線。色と字は既存のまま。 */
+
+/* 夜ごとの日程 */
+.nights{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:9px;margin:2px 0 11px}
+.night{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:13px 8px 11px;text-align:center;overflow:hidden}
+.night .dw{display:inline-block;font-family:'Jost',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-lt);border-radius:999px;padding:1px 8px}
+.night .dw.sun{color:#ff9a9a;border-color:rgba(255,154,154,.42)}
+.night .dw.sat{color:#9ac0ff;border-color:rgba(154,192,255,.42)}
+.night .dt{display:block;font-family:'Jost',sans-serif;font-size:clamp(20px,6vw,27px);font-weight:700;
+  color:var(--ink);line-height:1.12;margin-top:7px;font-variant-numeric:tabular-nums}
+.night .rn{display:block;font-size:11px;font-weight:700;color:var(--ink-dim);margin-top:5px;line-height:1.4}
+.night .tm{display:block;font-family:'Jost',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.08em;color:var(--gold);margin-top:5px}
+.night.fin{border-color:rgba(255,200,61,.5);background:linear-gradient(180deg,rgba(255,200,61,.13),var(--panel) 70%)}
+.night.fin .dt{color:var(--gold-lt)}
+.night.fin::after{content:"\1F3C6";position:absolute;right:7px;top:6px;font-size:11px;opacity:.9}
+.ncap{margin:0;font-size:12px;color:var(--muted);line-height:1.75}
+
+/* 世界大会のところ */
+.festgrid{display:grid;gap:9px;margin:2px 0 9px}
+.ftile{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.ftile .ic{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+  background:var(--sunk);border:1px solid var(--line-lt);font-size:19px}
+.ftile b{display:block;font-size:14px;line-height:1.5;color:var(--ink)}
+.ftile .s{display:block;font-size:12px;line-height:1.75;color:var(--ink-dim);margin-top:4px}
+.ftile.gift{border-color:rgba(255,200,61,.45);background:linear-gradient(180deg,rgba(255,200,61,.11),var(--panel) 72%)}
+.ftile.gift b{color:var(--gold-lt)}
+.ftile.gift .ic{border-color:rgba(255,200,61,.45)}
+
+/* ルールの要点 */
+.rulekeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:2px 0 12px}
+.rk{background:var(--sunk);border:1px solid var(--line);border-radius:13px;padding:11px 9px 10px;text-align:center}
+.rk .ic{display:block;font-size:17px;line-height:1}
+.rk b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.4}
+.rk .s{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.55}
+.rk.hot{border-color:rgba(227,178,60,.45);background:linear-gradient(180deg,rgba(227,178,60,.11),var(--sunk) 70%)}
+.rk.hot b{color:var(--gold-lt)}
+
+/* 山割りへの導線 */
+.bigcta{display:grid;grid-template-columns:48px 1fr 16px;align-items:center;gap:12px;
+  margin:16px 0 4px;padding:15px;border-radius:16px;text-decoration:none;color:inherit;
+  border:1px solid rgba(255,200,61,.5);
+  background:linear-gradient(135deg,rgba(255,200,61,.17),rgba(255,200,61,.04) 55%,var(--panel) 100%);
+  box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .16s ease,box-shadow .16s ease}
+.bigcta:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.6)}
+.bigcta .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,200,61,.4);font-size:21px}
+.bigcta b{display:block;font-size:15.5px;color:var(--gold-lt);line-height:1.4}
+.bigcta .s{display:block;font-size:12px;color:var(--ink-dim);margin-top:4px;line-height:1.6}
+.bigcta .go{font-size:22px;color:var(--gold);line-height:1;text-align:right}
+@media (prefers-reduced-motion:reduce){.bigcta{transition:none}.bigcta:hover{transform:none}}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -723,9 +779,25 @@ body.intro-on{overflow:hidden}
 
 <div class="card nextup" id="nextup"></div>
 
+<!-- 山割り（配布用）への導線。細い行だと気づかれないので大きくした（2026-12-07 福本指摘） -->
+<a class="bigcta" href="pride5-bracket.html">
+  <span class="ic">⚔️</span>
+  <span><b>山割り・対戦表を見る</b><span class="s">リスナーさんにそのまま配れます</span></span>
+  <span class="go">›</span>
+</a>
+
 <div class="sect"><span class="en">Rules</span><h2>大会ルール</h2><span class="rule"></span></div>
+<div class="rulekeys">
+  <div class="rk"><span class="ic">⚔️</span><b>一本勝負</b><span class="s">負けたら終わり</span></div>
+  <div class="rk hot"><span class="ic">🏆</span><b>決勝は3回勝負</b><span class="s">2回勝った方が優勝</span></div>
+  <div class="rk"><span class="ic">🥉</span><b>3位決定戦あり</b><span class="s">準決勝で負けたおふたり</span></div>
+  <div class="rk"><span class="ic">🥊</span><b>グローブ2個まで</b><span class="s">他のアイテムは不可</span></div>
+  <div class="rk"><span class="ic">🕙</span><b>毎晩22:00</b><span class="s">5分で枠が立たないと不戦敗</span></div>
+  <!-- 🔴 9名なので1回戦に3人バトルが1枠ある。8名になったらこのタイルは消す（2026-12-07） -->
+  <div class="rk hot"><span class="ic">👥</span><b>3人バトルは1人だけ</b><span class="s">勝った1人が準決勝へ</span></div>
+</div>
 <details class="rules">
-  <summary>ルールを開く（一本勝負・決勝は3回勝負・3位決定戦・アイテムはグローブのみ）</summary>
+  <summary>くわしいルールを開く</summary>
   <div class="rbody">
     <div class="rsec"><div class="rh">形式</div><ul>
       <li><b>1vs1の勝ち抜き制。</b>負けたらそこで終了</li>
@@ -772,26 +844,21 @@ body.intro-on{overflow:hidden}
 
 
 <div class="sect"><span class="en">Schedule</span><h2>今回の日程</h2><span class="rule"></span></div>
-<div class="card legacy">
-  <p><b>PRIDE with FEST 12月 TOP</b>　12/10(木)〜12/15(火)</p>
-  <ul class="twolist">
-    <li><b>本戦</b>　12/13(日)〜12/15(火)　毎晩22:00スタート・連日</li>
-    <li><b>決勝・3位決定戦</b>　12/15(火) 22:00〜</li>
-  </ul>
-  <p class="cap">※エントリー人数によって、使う夜の数が変わります。確定は締切後にお知らせします。</p>
-</div>
+<div id="nightsArea"></div>
 
 <div class="sect"><span class="en">LIVE FEST</span><h2>今回は世界大会に重なります</h2><span class="rule"></span></div>
-<div class="card legacy">
-  <p>この回は、TikTok LIVEの世界大会 <b>LIVE FEST 3</b> の期間に当たります。<br>
-  日程も、<b>LIVE FESTでいちばん盛り上げたいタイミングに合わせました。</b></p>
-  <p><b>PRIDEで動いたぶんは、そのままLIVE FESTのポイントにも入ります。</b>
-  トーナメントを戦うことが、そのまま世界大会を戦うことになります。<br>
-  <span class="cap">※LIVE FESTの詳しい条件やポイントの数え方は公式のご案内をご確認ください</span></p>
-  <div class="once">🎁 <b>世界大会に重なるこの2回だけ、優勝された方に JTBトラベルギフト 5万円分 をお贈りします。</b><br>
-  いつものPRIDEにはない、<b>今回かぎりの賞</b>です。世界大会という特別な場だから用意できました。<br>
-  <span class="cap">※LIVE FESTにエントリーされている方が優勝された場合にかぎります</span></div>
+<div class="festgrid">
+  <div class="ftile"><span class="ic">🗓️</span>
+    <span><b>世界大会 LIVE FEST 3 の期間に開きます</b>
+    <span class="s">日程も、LIVE FESTでいちばん盛り上げたいタイミングに合わせました</span></span></div>
+  <div class="ftile"><span class="ic">⚡</span>
+    <span><b>戦ったぶんがポイントに入ります</b>
+    <span class="s">PRIDEで動いたぶんは、そのままLIVE FESTのポイントになります。トーナメントを戦うことが、そのまま世界大会を戦うことになります</span></span></div>
+  <div class="ftile gift"><span class="ic">🎁</span>
+    <span><b>優勝された方に旅行券5万円分</b>
+    <span class="s">JTBトラベルギフトです。世界大会に重なるこの2回だけの、今回かぎりの賞です</span></span></div>
 </div>
+<p class="ncap">※ポイントの数え方や詳しい条件は公式のご案内をご確認ください。トラベルギフトは、LIVE FESTにエントリーされている方が優勝された場合にかぎります</p>
 
 <div class="sect"><span class="en">Trophy</span><h2>今回はトロフィーが3つ</h2><span class="rule"></span></div>
 <figure class="trophypic">
@@ -984,6 +1051,31 @@ function countdownInto(root, target){
   })();
 })();
 
+
+/* ---------- 今回の日程：夜ごとのボックス（rounds があればそこから） ---------- */
+(function nightsBox(){
+  const area = $("nightsArea"); if (!area) return;
+  const src = (DATA.rounds && DATA.rounds.length)
+    ? DATA.rounds.map(r => ({ label: r.date || "", name: r.name || "" }))
+    : (DATA.nights || []).map((d, i) => ({ label: d, name: (((DATA.skeleton || [])[i]) || {}).name || "" }));
+  if (!src.length) { area.remove(); return; }
+  const cells = src.map((s, i) => {
+    const md  = (String(s.label).match(/^\s*([0-9]+\/[0-9]+)/) || [])[1] || s.label;
+    const w   = (String(s.label).match(/\(([^)]+)\)/) || [])[1] || "";
+    const fin = i === src.length - 1;
+    const wc  = w === "日" ? " sun" : (w === "土" ? " sat" : "");
+    return `<div class="night${fin ? " fin" : ""}">
+      ${w ? `<span class="dw${wc}">${esc(w)}</span>` : ""}
+      <b class="dt">${esc(md)}</b>
+      <span class="rn">${esc(s.name)}</span>
+      <span class="tm">22:00</span></div>`;
+  }).join("");
+  const decided = !!(DATA.rounds && DATA.rounds.length);
+  area.innerHTML = `<div class="nights">${cells}</div>
+    <p class="ncap">毎晩22:00スタート・連日（中日なし）。${decided
+      ? "この3夜で終わります。" : "エントリー人数によって、使う夜の数が変わります。"}</p>`;
+})();
+
 /* ---------- next up ---------- */
 (function nextup(){
   const box = $("nextup");
@@ -1026,9 +1118,8 @@ function countdownInto(root, target){
     `<div class="sect"><span class="en">${en}</span><h2>${jp}</h2><span class="rule"></span></div>`;
 
   // 山割り図はリスナー向けページに一本化してある（同じデータを読むので常に同期）
-  let html = `<div class="linkbox">
-       <a href="pride5-bracket.html"><span>⚔️ 山割り・対戦表 — リスナーさんにそのまま配れるページ</span></a>
-     </div>`;
+  // 山割りへのリンクはページ上部の .bigcta に一本化した（2026-12-07）
+  let html = "";
   // ルールガイドPDF（pride5-guide.pdf）へのリンクは外してあります。
   // ファイルを作っていなくて404になっていたため（2026-11-25 福本判断）。
   // PDFを置いたら、下の1行を戻す：

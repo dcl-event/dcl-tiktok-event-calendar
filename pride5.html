@@ -907,7 +907,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
 
 /* ---------- hero meta ---------- */
 (function meta(){
-  const S = { entry:["エントリー受付中","hot"], live:["開催中","hot"], done:["終了","gold"] }[DATA.status]
+  const S = { entry:["エントリー受付中","hot"], set:["対戦カード発表","hot"], live:["開催中","hot"], done:["終了","gold"] }[DATA.status]
           || ["","" ];
   const bits = [];
   if (DATA.provisional) bits.push('<span class="pill gold">⚠️ ' + ((DATA.provisional.label) || "仮") + '</span>');

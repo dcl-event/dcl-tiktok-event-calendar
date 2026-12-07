@@ -745,6 +745,39 @@ body.intro-on{overflow:hidden}
 .bigcta .s{display:block;font-size:12px;color:var(--ink-dim);margin-top:4px;line-height:1.6}
 .bigcta .go{font-size:22px;color:var(--gold);line-height:1;text-align:right}
 @media (prefers-reduced-motion:reduce){.bigcta{transition:none}.bigcta:hover{transform:none}}
+
+/* 次のラウンドの全カードを横スライドで（2026-12-07 福本指摘：1試合しか見えていなかった） */
+.nrail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;
+  margin:14px 0 0;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nrail::-webkit-scrollbar{display:none}
+.nslide{flex:0 0 100%;scroll-snap-align:start;background:var(--sunk);border:1px solid var(--line);
+  border-radius:14px;padding:11px 12px 13px;box-sizing:border-box}
+.nslide.three{border-color:rgba(84,214,164,.42)}
+.nhd{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:'Jost',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em}
+.nhd .id{color:var(--muted)}
+.nhd .st{color:var(--gold)}
+.nslide.three .nhd .st{color:#54d6a4}
+.nbout{display:grid;grid-template-columns:1fr 36px 1fr;align-items:start;margin-top:10px}
+.nbout.three{grid-template-columns:1fr 1fr 1fr;gap:4px}
+.nside{text-align:center;min-width:0}
+.nav{position:relative;width:54px;height:54px;margin:0 auto;border-radius:50%;overflow:hidden;
+  background:var(--panel2);border:2px solid rgba(255,200,61,.45);display:grid;place-items:center}
+.nav img{width:100%;height:100%;object-fit:cover;display:block}
+.nav .mono{font-family:'Jost',sans-serif;font-weight:700;font-size:20px;color:var(--gold-lt)}
+.nav.tbd{border-style:dashed;border-color:var(--line-lt)}
+.nav.tbd .mono{color:var(--muted);font-size:17px}
+.nnm{display:block;font-weight:800;font-size:12.5px;line-height:1.45;margin-top:7px;color:var(--ink);
+  word-break:break-word}
+.nnm.tbd{color:var(--muted);font-weight:700}
+.nvs{display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;
+  font-size:16px;color:var(--blood);padding-top:17px}
+.ndots{display:flex;gap:6px;justify-content:center;margin-top:11px}
+.ndots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .18s ease}
+.ndots i.on{background:var(--gold);width:16px;border-radius:999px}
+.nswipe{text-align:center;font-family:'Jost',sans-serif;font-size:9.5px;letter-spacing:.22em;
+  color:var(--muted);margin-top:7px}
+@media(prefers-reduced-motion:reduce){.nrail{scroll-behavior:auto}.ndots i{transition:none}}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -1076,39 +1109,80 @@ function countdownInto(root, target){
       ? "この3夜で終わります。" : "エントリー人数によって、使う夜の数が変わります。"}</p>`;
 })();
 
-/* ---------- next up ---------- */
+/* ---------- next up：次のラウンドの全試合を横スライドで ---------- */
 (function nextup(){
   const box = $("nextup");
-  if (DATA.status === "entry") {
+  if (DATA.status === "entry" || !HAS) {
     box.innerHTML = `<div class="lb">Tournament</div>
       <div class="big">決勝は ${esc(DATA.finalLabel)} 22:00</div>
       <div class="sub">試合はすべて22:00スタート、<b>連日開催（中日なし）</b>。試合は一本勝負。<b>決勝と3位決定戦だけ3回勝負</b>で、先に2回勝った方が勝ちです。<br>
         何回戦やるかはエントリー人数で決まります（決勝の日だけ固定）。</div>`;
     return;
   }
-  let nx = null, rd = null;
-  for (const r of DATA.rounds) {
-    for (const m of r.matches) { if (!m.winner) { nx = m; rd = r; break; } }
-    if (nx) break;
+
+  /* 未消化の試合がある最初のラウンド＝次のラウンド */
+  let ri = -1;
+  for (let i = 0; i < DATA.rounds.length; i++) {
+    if (DATA.rounds[i].matches.some(m => !m.winner)) { ri = i; break; }
   }
-  let target = null, label, big, sub = "";
-  if (nx) {
-    target = nx.at ? new Date(nx.at) : null;
-    label  = "Next match";
-    {
-      const who = ["a","b","c"].map(k => nx[k]).filter(Boolean).map(p => esc(p.name));
-      big = `${esc(rd.name)}　${(who.length ? who : ["未定","未定"])
-        .join(' <span style="color:var(--blood)">vs</span> ')}`;
-    }
-    sub    = `${esc(rd.date || "")} 22:00〜`;
-  } else {
-    label = "Result";
-    big   = DATA.champion ? `🏆 PRIDE TOP 王者　${esc(DATA.champion)}` : "全試合終了";
-    sub   = DATA.runnerUp ? `準優勝　${esc(DATA.runnerUp)}` : "";
+  if (ri < 0) {
+    box.innerHTML = `<div class="lb">Result</div>
+      <div class="big">${DATA.champion ? `🏆 王者　${esc(DATA.champion)}` : "全試合終了"}</div>` +
+      (DATA.runnerUp ? `<div class="sub">準優勝　${esc(DATA.runnerUp)}</div>` : "");
+    return;
   }
-  box.innerHTML = `<div class="lb">${esc(label)}</div><div class="big">${big}</div>` +
-    (sub ? `<div class="sub">${sub}</div>` : "") + (target ? CDCELLS : "");
-  if (target) countdownInto(box, target);
+
+  const RD = DATA.rounds[ri];
+  const ms = RD.matches;
+  const at = (ms.find(m => m.at) || {}).at || null;
+
+  const nface = p => {
+    if (!p || !p.name) return `<span class="nav tbd"><span class="mono">?</span></span>`;
+    const u = TT[p.name];
+    const mono = esc(String(p.name).trim().slice(0, 1));
+    const img = u
+      ? `<img src="assets/avatars/${esc(u)}.webp" alt="" loading="lazy" decoding="async"
+           onerror="this.outerHTML='<span class=\'mono\'>${mono}</span>'">`
+      : `<span class="mono">${mono}</span>`;
+    return `<span class="nav">${img}</span>`;
+  };
+  const nside = p => `<span class="nside">${nface(p)}
+    <span class="nnm${p && p.name ? "" : " tbd"}">${p && p.name ? esc(p.name) : "勝った人"}</span></span>`;
+
+  const slides = ms.map(m => {
+    const ps = ["a","b","c"].map(k => m[k]).filter(Boolean);
+    const three = ps.length > 2;
+    const dec = !!m.winner;
+    const st = dec
+      ? `勝者 ${esc(((m.winner === "a" ? m.a : m.winner === "b" ? m.b : m.c) || {}).name || "")}`
+      : (three ? "3人バトル" : "試合前");
+    const body = three
+      ? `<div class="nbout three">${ps.map(p => nside(p)).join("")}</div>`
+      : `<div class="nbout">${nside(m.a)}<span class="nvs">VS</span>${nside(m.b)}</div>`;
+    return `<div class="nslide${three ? " three" : ""}">
+      <div class="nhd"><span class="id">${esc(m.id || "")}</span><span class="st">${st}</span></div>
+      ${body}</div>`;
+  }).join("");
+
+  const left = ms.filter(m => !m.winner).length;
+  box.innerHTML = `<div class="lb">Next round</div>
+    <div class="big">${esc(RD.name)}　${esc(RD.date || "")} 22:00〜</div>
+    <div class="sub">全${ms.length}試合が22:00に同時スタート${left && left < ms.length ? `（残り${left}試合）` : ""}</div>
+    ${at ? CDCELLS : ""}
+    <div class="nrail" id="nrail">${slides}</div>
+    ${ms.length > 1 ? `<div class="ndots" id="ndots">${ms.map((_, i) => `<i${i === 0 ? ' class="on"' : ""}></i>`).join("")}</div>
+      <div class="nswipe">SWIPE</div>` : ""}`;
+  if (at) countdownInto(box, new Date(at));
+
+  /* スライドに合わせて点を光らせる */
+  const rail = $("nrail"), dots = $("ndots");
+  if (rail && dots) {
+    const sync = () => {
+      const i = Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth + 10));
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k === Math.min(i, ms.length - 1)));
+    };
+    rail.addEventListener("scroll", () => { clearTimeout(rail._t); rail._t = setTimeout(sync, 60); });
+  }
 })();
 
 /* ---------- 山割りは配布ページに一本化（重複させない）＋ 人数別の形 ---------- */

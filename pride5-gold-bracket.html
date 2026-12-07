@@ -564,6 +564,22 @@ body.intro-on{overflow:hidden}
 
 .legend b.s.cr{height:15px}
 .legend b.s.cr svg{width:15px;height:15px}
+
+/* 対戦カードの名前の下に @ID のボタン。2026-12-07 */
+.corner .idl{margin-top:7px;display:flex;justify-content:center}
+.corner .ntt{display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  padding:4px 9px;border-radius:999px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:10.5px;font-weight:700;color:var(--ink-dim);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  overflow:hidden;white-space:nowrap}
+.corner .ntt svg{width:10px;height:10px;fill:currentColor;flex:none}
+.corner .ntt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.corner .ntt:hover{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.corner .ntt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 3人バトルの枠は3列なので、IDが途中で切れないように少し小さく */
+.bout.three .corner .ntt{font-size:9px;padding:3px 5px;gap:3px}
+.bout.three .corner .ntt svg{width:9px;height:9px}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -721,6 +737,13 @@ const ttIcon = name => {
     '" target="_blank" rel="noopener noreferrer" title="TikTokをひらく" aria-label="' +
     esc(name) + 'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '</a>';
 };
+const ttPill = name => {
+  const u = TT[name];
+  if (!u) return "";
+  return '<div class="idl"><a class="ntt" href="https://www.tiktok.com/@' + encodeURIComponent(u) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) +
+    'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '<b>@' + esc(u) + '</b></a></div>';
+};
 const pad = n => String(n).padStart(2,"0");
 /* ── 顔写真。entrants の user を見て assets/avatars/ から出します ── */
 const avatar = name => {
@@ -840,13 +863,13 @@ if (HAS) {
   const at = (ms.find(m => m.at) || {}).at || null;
 
   const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) + ttIcon(p.name) : "未定";
+    const nm = p ? esc(p.name) : "未定";   /* TikTokのアイコンは下の @ID ボタンに移した */
     const sd = (p && CR[p.name]) ? `<span class="crt ${crownRank(p.name)}"><span class="s cr ${crownRank(p.name)}">${crownSVG(CR[p.name].length)}</span>${esc(crownTip(p.name))}</span>`
       : ((SHOW_SEED && p && p.seed != null) ? `SEED ${p.seed}` : "&nbsp;");
     const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
     return `<div class="corner ${cls}${dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : ""}">
       <div class="cn">${corner}</div><div class="sd">${sd}</div>
-      <div class="nm">${nm}</div><div class="st">${st}</div></div>`;
+      <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
   };
 
   const slides = ms.map(m => {
@@ -1106,14 +1129,14 @@ if (HAS) {
   DATA.rounds.forEach((r, ri) => r.matches.forEach(m => all.push({ r, ri, m })));
 
   const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) + ttIcon(p.name) : "未定";
+    const nm = p ? esc(p.name) : "未定";   /* TikTokのアイコンは下の @ID ボタンに移した */
     const sd = (p && CR[p.name]) ? `<span class="crt ${crownRank(p.name)}"><span class="s cr ${crownRank(p.name)}">${crownSVG(CR[p.name].length)}</span>${esc(crownTip(p.name))}</span>`
       : ((SHOW_SEED && p && p.seed != null) ? `SEED ${p.seed}` : "&nbsp;");
     const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
     const k  = dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : "";
     return `<div class="corner ${cls}${k}">
       <div class="cn">${corner}</div><div class="sd">${sd}</div>
-      <div class="nm">${nm}</div><div class="st">${st}</div></div>`;
+      <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
   };
 
   const cards = all.map(({ r, m }, i) => {

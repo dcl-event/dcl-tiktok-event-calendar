@@ -778,6 +778,22 @@ body.intro-on{overflow:hidden}
 .nswipe{text-align:center;font-family:'Jost',sans-serif;font-size:9.5px;letter-spacing:.22em;
   color:var(--muted);margin-top:7px}
 @media(prefers-reduced-motion:reduce){.nrail{scroll-behavior:auto}.ndots i{transition:none}}
+
+/* 名前の下に @ID のボタン（TikTokへ飛ぶ）。2026-12-07 */
+.ntt{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:6px;
+  padding:4px 9px;border-radius:999px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:10.5px;font-weight:700;color:var(--ink-dim);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  overflow:hidden;white-space:nowrap}
+.ntt svg{width:10px;height:10px;fill:currentColor;flex:none}
+.ntt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ntt:hover{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.ntt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 3人バトルの枠は3列なので、IDが途中で切れないように少し小さく */
+.nbout.three{gap:2px}
+.nbout.three .ntt{font-size:9px;padding:3px 5px;gap:3px}
+.nbout.three .ntt svg{width:9px;height:9px}
+.nbout.three .nnm{font-size:12px}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -1146,8 +1162,15 @@ function countdownInto(root, target){
       : `<span class="mono">${mono}</span>`;
     return `<span class="nav">${img}</span>`;
   };
-  const nside = p => `<span class="nside">${nface(p)}
-    <span class="nnm${p && p.name ? "" : " tbd"}">${p && p.name ? esc(p.name) : "勝った人"}</span></span>`;
+  const nside = p => {
+    const u = (p && p.name) ? TT[p.name] : null;
+    const tt = u
+      ? `<a class="ntt" href="https://www.tiktok.com/@${encodeURIComponent(u)}" target="_blank"
+           rel="noopener noreferrer" aria-label="${esc(p.name)}さんのTikTokをひらく">${TTSVG}<b>@${esc(u)}</b></a>`
+      : "";
+    return `<span class="nside">${nface(p)}
+      <span class="nnm${p && p.name ? "" : " tbd"}">${p && p.name ? esc(p.name) : "勝った人"}</span>${tt}</span>`;
+  };
 
   const slides = ms.map(m => {
     const ps = ["a","b","c"].map(k => m[k]).filter(Boolean);

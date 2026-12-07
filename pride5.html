@@ -812,6 +812,17 @@ body.intro-on{overflow:hidden}
 .rsec li.pp::before{display:none}
 .rnote{margin:22px 0 0;padding:14px 15px;border:1px dashed var(--line-lt);border-radius:10px;
   font-size:12.5px;line-height:1.95;color:var(--muted)}
+
+/* ── このページを配っていいかどうかの注意書き（2026-12-07 福本指示）── */
+.share{display:flex;align-items:flex-start;gap:11px;margin:16px 0 4px;padding:13px 15px;
+  border-radius:13px}
+.share .ic{font-size:16px;line-height:1.45;flex:none}
+.share b{display:block;font-size:13.5px;font-weight:800;line-height:1.6}
+.share .d{display:block;margin-top:4px;font-size:12.5px;line-height:1.8;opacity:.85}
+.share.no{color:#ffd0d0;background:rgba(220,70,70,.11);border:1px solid rgba(220,70,70,.38)}
+.share.no b{color:#ffe3e3}
+.share.ok{color:#b9f0d4;background:rgba(40,199,111,.1);border:1px solid rgba(40,199,111,.38)}
+.share.ok b{color:#d8ffec}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -846,6 +857,9 @@ body.intro-on{overflow:hidden}
 
 <!-- 並び順（2026-12-07 福本指示）：ヒーロー → 出場者 → 次のラウンド →
      山割りへの導線 → 大会ルール → 今回の日程 → LIVE FEST → トロフィー → 歴代王者 -->
+<div class="share no"><span class="ic">🚫</span>
+  <span><b>このページはリスナーさんには配れません</b>
+  <span class="d">出場者のみなさん向けのページです。リスナーさんには、下の「山割り・対戦表」を渡してください。</span></span></div>
 <div id="entrantArea"></div>
 
 <div class="card nextup" id="nextup"></div>

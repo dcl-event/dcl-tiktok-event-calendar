@@ -642,10 +642,10 @@ body.intro-on{overflow:hidden}
 
 <div id="championArea"></div>
 <div class="fight" id="fight"></div>
+<div id="cardArea"></div>
 <div class="card stepper" id="stepper"></div>
 <div id="surviveArea"></div>
 <div id="bracketArea"></div>
-<div id="cardArea"></div>
 
 <div class="share">
   <button type="button" id="copyBtn">🔗 リンクをコピー</button>
@@ -909,38 +909,16 @@ if (HAS) {
   const ms = RD.matches;                        // このラウンドは全試合が同時刻スタート
   const at = (ms.find(m => m.at) || {}).at || null;
 
-  const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) : "未定";   /* TikTokのアイコンは下の @ID ボタンに移した */
-    const sd = (p && CR[p.name]) ? `<span class="crt ${crownRank(p.name)}"><span class="s cr ${crownRank(p.name)}">${crownSVG(CR[p.name].length)}</span>${esc(crownTip(p.name))}</span>`
-      : ((SHOW_SEED && p && p.seed != null) ? `SEED ${p.seed}` : "&nbsp;");
-    const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
-    return `<div class="corner ${cls}${dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : ""}">
-      <div class="cn">${corner}</div>
-      <div class="cfa">${p ? avatar(p.name) : avatarEmpty}</div>
-      <div class="sd">${sd}</div>
-      <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
-  };
-
-  const slides = ms.map(m => {
-    const dec = !!m.winner;
-    const stat = dec
-      ? `<span class="st d">勝者 ${esc((winOf(m) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}</span>`
-      : `<span class="st w">${isThree(m) ? "3人バトル・試合前" : "試合前"}</span>`;
-    return `<div class="fslide">
-      <div class="mid"><span class="id">${esc(m.id || "")}</span>${stat}</div>
-      ${boutHTML(m, dec, side)}</div>`;
-  }).join("");
-
   const left = ms.filter(m => !m.winner).length;
+  /* 対戦カードそのものは下の「対戦表」に一本化した（2026-12-07 福本指摘：同じものが2回出ていた）。
+     ここは「次がいつか」だけを見せる。 */
   box.innerHTML = `<div class="fh">
       <span class="lb">Next</span><span class="rnd">${esc(RD.name)}</span>
       <span class="when">${esc(RD.date || "")} 22:00〜</span></div>
     <div class="fmeta"><span class="n">${ms.length} matches</span>
       <span class="t">全${ms.length}試合が22:00に同時スタート${left && left < ms.length ? `（残り${left}試合）` : ""}</span></div>
     ${at ? CD : ""}
-    <div class="fcar" id="fcar">${slides}</div>
-    ${ms.length > 1 ? `<div class="fdots" id="fdots">${ms.map((_,i)=>`<i${i===0?' class="on"':""}></i>`).join("")}</div>
-      <div class="fswipe">Swipe</div><div style="height:12px"></div>` : `<div style="height:14px"></div>`}`;
+    <div style="height:14px"></div>`;
 
   if (at) {
     const t = new Date(at), cells = box.querySelectorAll(".cd b");
@@ -954,26 +932,6 @@ if (HAS) {
     })();
   }
 
-  const car = $("fcar"), dotsEl = $("fdots");
-  if (car && dotsEl) {
-    const dots = dotsEl.children, sl = car.children;
-    let raf = 0;
-    car.addEventListener("scroll", () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const mid = car.scrollLeft + car.clientWidth / 2;
-        let best = 0, bd = Infinity;
-        for (let i = 0; i < sl.length; i++) {
-          const c = sl[i], cm = c.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cm - mid);
-          if (dd < bd) { bd = dd; best = i; }
-        }
-        for (let i = 0; i < dots.length; i++) dots[i].className = i === best ? "on" : "";
-      });
-    }, { passive:true });
-    // 未消化の最初の試合に合わせる
-    const fi = ms.findIndex(m => !m.winner);
-    if (fi > 0) requestAnimationFrame(() => sl[fi].scrollIntoView({ inline:"center", block:"nearest" }));
-  }
 })();
 
 /* ── ROUND STEPPER ── */

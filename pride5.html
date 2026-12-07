@@ -999,7 +999,11 @@ function countdownInto(root, target){
   if (nx) {
     target = nx.at ? new Date(nx.at) : null;
     label  = "Next match";
-    big    = `${esc(rd.name)}　${esc((nx.a && nx.a.name) || "未定")} <span style="color:var(--blood)">vs</span> ${esc((nx.b && nx.b.name) || "未定")}`;
+    {
+      const who = ["a","b","c"].map(k => nx[k]).filter(Boolean).map(p => esc(p.name));
+      big = `${esc(rd.name)}　${(who.length ? who : ["未定","未定"])
+        .join(' <span style="color:var(--blood)">vs</span> ')}`;
+    }
     sub    = `${esc(rd.date || "")} 22:00〜`;
   } else {
     label = "Result";

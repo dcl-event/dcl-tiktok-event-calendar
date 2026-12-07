@@ -97,6 +97,20 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .bout{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
 .corner{padding:18px 12px 16px;text-align:center;position:relative;min-width:0}
 .corner.red{background:linear-gradient(180deg,rgba(227,178,60,.13),transparent 78%)}
+.corner.green{background:linear-gradient(180deg,rgba(60,190,140,.13),transparent 78%)}
+.corner.green .cn{color:#54d6a4}
+/* 3人バトル：VSの柱をやめて3枠を等分に並べる */
+.bout.three,.mcard .bout.three{grid-template-columns:1fr 1fr 1fr}
+.bout.three .corner{padding:16px 6px 14px}
+.bout.three .corner+.corner{border-left:1px solid rgba(255,255,255,.08)}
+.bout.three .corner .nm{font-size:clamp(12px,3.2vw,15px)}
+.bout.three .corner .cn{font-size:8.5px;letter-spacing:.1em}
+/* トーナメント表の中の3人バトル */
+.bmatch.three{border-color:rgba(84,214,164,.45)}
+.bmatch .m3{position:absolute;left:0;top:0;font-family:'Jost',sans-serif;font-size:8.5px;
+  font-weight:700;letter-spacing:.12em;color:#06130e;background:#54d6a4;
+  padding:2px 6px;border-radius:0 0 6px 0}
+.bmatch.three .bslot:first-of-type{margin-top:12px}
 .corner.blue{background:linear-gradient(180deg,rgba(61,123,255,.13),transparent 78%)}
 .corner .cn{font-family:'Jost',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.18em;
   text-transform:uppercase}
@@ -736,9 +750,29 @@ const avatarEmpty = '<span class="avw empty"></span>';
 
 const HAS = !!(DATA.rounds && DATA.rounds.length);
 
+/* 1試合の出場者。3人バトルのときは c まで入る（winner は "a"/"b"/"c"） */
+const SLOTS    = ["a", "b", "c"];
+const partsOf  = m => SLOTS.map(k => m && m[k]).filter(Boolean);
+const winOf    = m => (m && m.winner) ? (m[m.winner] || null) : null;
+const losersOf = m => (m && m.winner)
+  ? SLOTS.filter(k => k !== m.winner).map(k => m[k]).filter(Boolean) : [];
+const isThree  = m => partsOf(m).length > 2;
+const CORNERS  = [["red", "Red corner"], ["blue", "Blue corner"], ["green", "Green corner"]];
+/* 2人なら従来どおり「赤 VS 青」。3人バトルなら3枠を横に並べる */
+const boutHTML = (m, dec, side) => isThree(m)
+  ? `<div class="bout three">${partsOf(m).map((pp, i) =>
+       side(pp, CORNERS[i][0], CORNERS[i][1], m.winner === SLOTS[i], dec)).join("")}</div>`
+  : `<div class="bout">
+      ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
+      <div class="vsmid"><b>VS</b></div>
+      ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
+    </div>`;
+
 /* 辞退による不戦勝は、見た目だけ「試合前」と同じに揃える */
-const wdDecided = m => !!(m && m.winner &&
-  ((m.winner === "a" ? m.b : m.a) || {}).withdrew);
+const wdDecided = m => {
+  const l = losersOf(m);
+  return !!(m && m.winner && l.length && l.every(p => p.withdrew));
+};
 
 /* 次の未消化試合 */
 let NX = null, NRD = null, NRI = -1;
@@ -755,13 +789,13 @@ if (HAS) {
 (function(){
   const area = $("championArea"); if (!area) return;
   const fin = HAS ? DATA.rounds[DATA.rounds.length-1].matches[0] : null;
-  const champ = DATA.champion || (fin && fin.winner ? (fin.winner === "a" ? fin.a : fin.b).name : "");
+  const champ = DATA.champion || ((winOf(fin) || {}).name || "");
   if (!champ) return;
-  const ru = DATA.runnerUp || (fin && fin.winner ? (fin.winner === "a" ? fin.b : fin.a).name : "");
+  const ru = DATA.runnerUp || ((losersOf(fin)[0] || {}).name || "");
   /* 3位＝データに入っていればそれを、無ければ3位決定戦の勝者から拾う */
   const t3m = HAS ? DATA.rounds[DATA.rounds.length-1].matches.find(m => /3位/.test(m.id || "")) : null;
   const third = DATA.thirdPlaceWinner ||
-    (t3m && t3m.winner ? (t3m.winner === "a" ? t3m.a : t3m.b).name : "");
+    ((winOf(t3m) || {}).name || "");
   const n = (DATA.entrants || []).length;
   area.innerHTML = `
     <section class="champ"><div class="inner">
@@ -851,15 +885,11 @@ if (HAS) {
   const slides = ms.map(m => {
     const dec = !!m.winner;
     const stat = dec
-      ? `<span class="st d">勝者 ${esc(((m.winner === "a" ? m.a : m.b) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}</span>`
-      : `<span class="st w">試合前</span>`;
+      ? `<span class="st d">勝者 ${esc((winOf(m) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}</span>`
+      : `<span class="st w">${isThree(m) ? "3人バトル・試合前" : "試合前"}</span>`;
     return `<div class="fslide">
       <div class="mid"><span class="id">${esc(m.id || "")}</span>${stat}</div>
-      <div class="bout">
-        ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
-        <div class="vsmid"><b>VS</b></div>
-        ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
-      </div></div>`;
+      ${boutHTML(m, dec, side)}</div>`;
   }).join("");
 
   const left = ms.filter(m => !m.winner).length;
@@ -943,8 +973,7 @@ if (HAS) {
   const out = new Set();
   for (const r of DATA.rounds) for (const m of r.matches) {
     if (!m.winner) continue;
-    const l = m.winner === "a" ? m.b : m.a;
-    if (l && l.name) out.add(l.name);
+    losersOf(m).forEach(l => { if (l.name) out.add(l.name); });
   }
   const all = (DATA.entrants && DATA.entrants.length) ? DATA.entrants : [];
   const alive = all.filter(e => !out.has(e.name));
@@ -990,10 +1019,14 @@ if (HAS) {
       const dec = !!m.winner;
       const isNext = ci === NRI && !dec;
       const tag = isNext ? "NEXT" : (dec ? "DONE" : (m.id || ""));
-      return `<div class="bmatch${dec ? " done" : ""}${isNext ? " next" : ""}" data-c="${ci}">
+      const three = isThree(m);
+      const slots = three
+        ? partsOf(m).map((pp, i) => bslot(pp, m.winner === SLOTS[i], dec)).join("")
+        : bslot(m.a, m.winner === "a", dec) + bslot(m.b, m.winner === "b", dec);
+      return `<div class="bmatch${dec ? " done" : ""}${isNext ? " next" : ""}${three ? " three" : ""}" data-c="${ci}">
         ${tag ? `<span class="mtag">${esc(tag)}</span>` : ""}
-        ${bslot(m.a, m.winner === "a", dec)}
-        ${bslot(m.b, m.winner === "b", dec)}</div>`;
+        ${three ? `<span class="m3">3人バトル</span>` : ""}
+        ${slots}</div>`;
     }).join("");
     parts.push(`<div class="bcol${ci === NRI ? " now" : ""}${fin ? " fin" : ""}" data-col="${ci}">
       <div class="clab"><u>${String(ci+1).padStart(2,"0")}</u><b>${esc(c.name)}</b><i>${esc(c.date || "—")}</i></div>
@@ -1003,7 +1036,7 @@ if (HAS) {
   const lm = cols[cols.length-1] && cols[cols.length-1].matches[0];
   const won = !!(DATA.champion || (lm && lm.winner));
   const champ = DATA.champion ? esc(DATA.champion)
-    : (lm && lm.winner ? esc((lm.winner === "a" ? lm.a : lm.b).name) : "未定");
+    : (winOf(lm) ? esc(winOf(lm).name) : "未定");
   parts.push('<div class="bgap"></div>');
   parts.push(`<div class="bfinal"><div class="bcrown${won ? " won" : ""}">
     <div class="c">🏆</div><div class="l">Champion</div><div class="v">${champ}</div></div></div>`);
@@ -1119,17 +1152,13 @@ if (HAS) {
     const dec = !!m.winner;
     const isNext = NX && m === NX;
     const rs = dec
-      ? `勝者　${esc(((m.winner === "a" ? m.a : m.b) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}`
-      : (isNext ? "次の試合" : "試合前");
+      ? `勝者　${esc((winOf(m) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}`
+      : (isNext ? (isThree(m) ? "次の試合（3人バトル）" : "次の試合") : (isThree(m) ? "3人バトル・試合前" : "試合前"));
     return `<div class="mcard${dec ? " done" : ""}${isNext ? " next" : ""}" data-i="${i}">
       <div class="mh"><span class="rn">${esc(r.name)}</span>
         <span class="id">${esc(m.id || "")}</span>
         <span class="when">${esc(r.date || "")} 22:00〜</span></div>
-      <div class="bout">
-        ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
-        <div class="vsmid"><b>VS</b></div>
-        ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
-      </div>
+      ${boutHTML(m, dec, side)}
       <div class="rslt">${rs}</div></div>`;
   }).join("");
 
@@ -1137,12 +1166,10 @@ if (HAS) {
   const out = new Set();
   DATA.rounds.forEach(r => r.matches.forEach(m => {
     if (!m.winner) return;
-    const l = m.winner === "a" ? m.b : m.a;
-    if (l && l.name) out.add(l.name);
+    losersOf(m).forEach(l => { if (l.name) out.add(l.name); });
   }));
   const picks = (DATA.entrants || []).map(e => {
-    const idx = all.findIndex(({ m }) =>
-      (m.a && m.a.name === e.name) || (m.b && m.b.name === e.name));
+    const idx = all.findIndex(({ m }) => partsOf(m).some(pp => pp.name === e.name));
     if (idx < 0) return "";
     return `<button type="button" class="pick${out.has(e.name) ? " out" : ""}" data-go="${idx}">
       <span>${esc(e.name)}</span></button>`;

@@ -695,8 +695,12 @@ body.intro-on{overflow:hidden}
 
 /* 夜ごとの日程 */
 .nights{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:9px;margin:2px 0 11px}
-.night{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:13px 8px 11px;text-align:center;overflow:hidden}
+/* 3夜とも同じ金枠。最終日だけ色を変えると「いま選ばれている日」に見えて、
+   タップで切り替わるUIだと誤解されるため（2026-12-07 福本指摘）。
+   何回戦かはカードの中の文字で伝える。 */
+.night{position:relative;border-radius:14px;padding:13px 8px 11px;text-align:center;overflow:hidden;
+  border:1px solid rgba(255,200,61,.42);
+  background:linear-gradient(180deg,rgba(255,200,61,.08),var(--panel) 72%)}
 .night .dw{display:inline-block;font-family:'Jost',sans-serif;font-size:10px;font-weight:700;
   letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-lt);border-radius:999px;padding:1px 8px}
 .night .dw.sun{color:#ff9a9a;border-color:rgba(255,154,154,.42)}
@@ -706,9 +710,6 @@ body.intro-on{overflow:hidden}
 .night .rn{display:block;font-size:11px;font-weight:700;color:var(--ink-dim);margin-top:5px;line-height:1.4}
 .night .tm{display:block;font-family:'Jost',sans-serif;font-size:11px;font-weight:700;
   letter-spacing:.08em;color:var(--gold);margin-top:5px}
-.night.fin{border-color:rgba(255,200,61,.5);background:linear-gradient(180deg,rgba(255,200,61,.13),var(--panel) 70%)}
-.night.fin .dt{color:var(--gold-lt)}
-.night.fin::after{content:"\1F3C6";position:absolute;right:7px;top:6px;font-size:11px;opacity:.9}
 .ncap{margin:0;font-size:12px;color:var(--muted);line-height:1.75}
 
 /* 世界大会のところ */
@@ -1108,9 +1109,8 @@ function countdownInto(root, target){
   const cells = src.map((s, i) => {
     const md  = (String(s.label).match(/^\s*([0-9]+\/[0-9]+)/) || [])[1] || s.label;
     const w   = (String(s.label).match(/\(([^)]+)\)/) || [])[1] || "";
-    const fin = i === src.length - 1;
     const wc  = w === "日" ? " sun" : (w === "土" ? " sat" : "");
-    return `<div class="night${fin ? " fin" : ""}">
+    return `<div class="night">
       ${w ? `<span class="dw${wc}">${esc(w)}</span>` : ""}
       <b class="dt">${esc(md)}</b>
       <span class="rn">${esc(s.name)}</span>

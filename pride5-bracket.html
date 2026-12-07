@@ -581,9 +581,9 @@ body.intro-on{overflow:hidden}
 
 /* 対戦カードの名前の下に @ID のボタン。2026-12-07 */
 .corner .idl{margin-top:7px;display:flex;justify-content:center}
-.corner .ntt{display:inline-flex;align-items:center;gap:5px;max-width:100%;
-  padding:4px 9px;border-radius:999px;text-decoration:none;
-  font-family:'Jost',sans-serif;font-size:10.5px;font-weight:700;color:var(--ink-dim);
+.corner .ntt{display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  padding:3px 7px;border-radius:999px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:10px;font-weight:700;color:var(--ink-dim);
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
   overflow:hidden;white-space:nowrap}
 .corner .ntt svg{width:10px;height:10px;fill:currentColor;flex:none}
@@ -592,8 +592,21 @@ body.intro-on{overflow:hidden}
 .corner .ntt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* 3人バトルの枠は3列なので、IDが途中で切れないように少し小さく */
+.mcard .corner .ntt{font-size:9px;padding:3px 5px;gap:3px}
+.mcard .corner .ntt svg{width:9px;height:9px}
 .bout.three .corner .ntt{font-size:9px;padding:3px 5px;gap:3px}
 .bout.three .corner .ntt svg{width:9px;height:9px}
+
+/* 対戦カードの顔写真（2026-12-07）。出場者チップ・山割りの行と同じ assets/avatars を使う */
+.corner .cfa{display:flex;justify-content:center;margin:9px 0 3px}
+.corner .avw{width:54px;height:54px}
+.corner .avw .mo{font-size:20px}
+.corner.lose .avw{filter:grayscale(1);opacity:.6}
+.corner.wd .avw{filter:grayscale(1);opacity:.5}
+.corner.win .avw{box-shadow:0 0 0 2px var(--gold), 0 0 14px rgba(255,200,61,.5)}
+.bout.three .corner .avw{width:46px;height:46px}
+.bout.three .corner .avw .mo{font-size:17px}
+@media(max-width:480px){.bout.three .corner .avw{width:42px;height:42px}}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -902,7 +915,9 @@ if (HAS) {
       : ((SHOW_SEED && p && p.seed != null) ? `SEED ${p.seed}` : "&nbsp;");
     const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
     return `<div class="corner ${cls}${dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : ""}">
-      <div class="cn">${corner}</div><div class="sd">${sd}</div>
+      <div class="cn">${corner}</div>
+      <div class="cfa">${p ? avatar(p.name) : avatarEmpty}</div>
+      <div class="sd">${sd}</div>
       <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
   };
 
@@ -1168,13 +1183,16 @@ if (HAS) {
     const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
     const k  = dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : "";
     return `<div class="corner ${cls}${k}">
-      <div class="cn">${corner}</div><div class="sd">${sd}</div>
+      <div class="cn">${corner}</div>
+      <div class="cfa">${p ? avatar(p.name) : avatarEmpty}</div>
+      <div class="sd">${sd}</div>
       <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
   };
 
-  const cards = all.map(({ r, m }, i) => {
+  const cards = all.map(({ r, ri, m }, i) => {
     const dec = !!m.winner;
-    const isNext = NX && m === NX;
+    /* 同じ夜に同時スタートなので、次のラウンドの未消化カードは全部「次の試合」 */
+    const isNext = ri === NRI && !dec;
     const rs = dec
       ? `勝者　${esc((winOf(m) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}`
       : (isNext ? (isThree(m) ? "次の試合（3人バトル）" : "次の試合") : (isThree(m) ? "3人バトル・試合前" : "試合前"));

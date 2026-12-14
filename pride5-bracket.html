@@ -153,6 +153,10 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .fight .fmeta .n{font-family:'Jost',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;
   text-transform:uppercase;color:var(--gold)}
 .fight .fmeta .t{font-size:12.5px;font-weight:700;color:var(--ink-dim)}
+.fight .bonote{margin:11px 15px 0;padding:10px 12px;border-radius:10px;font-size:12.5px;
+  line-height:1.65;color:var(--ink-dim);background:var(--blood-soft);
+  border-left:3px solid var(--blood)}
+.fight .bonote b{display:block;color:#fff;font-size:14.5px;margin-bottom:3px}
 .fcar{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
   scrollbar-width:none}
 .fcar::-webkit-scrollbar{display:none}
@@ -192,6 +196,10 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .step.cur b{color:#fff}
 .step span{display:block;font-family:'Jost',sans-serif;font-size:10px;color:var(--muted);
   margin-top:2px;white-space:nowrap}
+.step em{display:block;font-style:normal;font-size:9.5px;font-weight:800;margin-top:3px;
+  white-space:nowrap;color:var(--muted)}
+.step.cur em{color:#fff}
+.step.fin em{color:var(--gold)}
 
 /* ══ SURVIVORS ══ */
 .survive{padding:15px 15px 13px}
@@ -932,6 +940,11 @@ if (HAS) {
     <div class="fmeta"><span class="n">${ms.length} matches</span>
       <span class="t">全${ms.length}試合が22:00に同時スタート${left && left < ms.length ? `（残り${left}試合）` : ""}</span></div>
     ${at ? CD : ""}
+    ${(DATA.bestOfFinalOnly ? /^決勝/.test(RD.name) : true)
+      ? `<div class="bonote"><b>この日は3回勝負です</b>
+           同じ相手と3回戦って、先に2回勝った方が勝ちです。</div>`
+      : `<div class="bonote"><b>この日は一本勝負です</b>
+           戦うのは1回だけ。3回勝負になるのは${esc(DATA.finalLabel || "最終日")}の決勝と3位決定戦だけです。</div>`}
     <div style="height:14px"></div>`;
 
   if (at) {
@@ -958,7 +971,9 @@ if (HAS) {
     const cur = HAS && i === NRI;
     const fin = /^決勝/.test(r.name);
     const cls = ["step", allDone ? "done" : "", cur ? "cur" : "", fin ? "fin" : ""].filter(Boolean).join(" ");
-    return `<div class="${cls}"><i></i><b>${esc(r.name)}</b><span>${esc(r.date || "—")}</span></div>`;
+    const b3 = DATA.bestOfFinalOnly ? fin : true;
+    return `<div class="${cls}"><i></i><b>${esc(r.name)}</b><span>${esc(r.date || "—")}</span>`
+         + `<em>${b3 ? "3回勝負" : "一本勝負"}</em></div>`;
   }).join("");
 })();
 

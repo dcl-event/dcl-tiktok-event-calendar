@@ -383,7 +383,15 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   letter-spacing:.2em;text-indent:.2em;color:var(--gold-lt);margin:6px 0 12px}
 /* 優勝者の顔写真。名前だけだと寂しいので大きく出します（2026-12-16 福本）。
    準優勝・3位はメダルの横に小さく添えます。画像が無い人は頭文字の丸になります。 */
-.champ .chav{display:flex;justify-content:center;margin:4px 0 10px}
+.champ .chav{display:flex;justify-content:center;margin:14px 0 10px}
+.champ .chvw{position:relative;display:inline-flex}
+/* トロフィーは顔の真上に積まず、右下にバッジで添える（2026-12-16 福本と見た目を相談） */
+.champ .chbadge{position:absolute;right:-4px;bottom:-4px;
+  width:clamp(36px,9.5vw,48px);height:clamp(36px,9.5vw,48px);
+  display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(160deg,#2b2f41,#14161e);
+  box-shadow:0 0 0 2.5px var(--gold), 0 4px 14px rgba(0,0,0,.6);
+  font-size:clamp(19px,4.8vw,26px);line-height:1}
 .champ .chav .avw{width:clamp(96px,24vw,128px);height:clamp(96px,24vw,128px);
   box-shadow:0 0 0 3px var(--gold), 0 0 34px rgba(255,200,61,.5), 0 10px 26px rgba(0,0,0,.6)}
 .champ .chav .avw .mo{font-size:clamp(32px,8vw,46px)}
@@ -833,8 +841,7 @@ if (HAS) {
   area.innerHTML = `
     <section class="champ"><div class="inner">
       <div class="lb">Champion</div>
-      <div class="cup">🏆</div>
-      <div class="chav">${avatar(champ)}</div>
+      <div class="chav"><span class="chvw">${avatar(champ)}<span class="chbadge">🏆</span></span></div>
       <div class="crwn">PRIDE 王者</div>
       <div class="nm">${esc(champ)}</div>
     </div></section>

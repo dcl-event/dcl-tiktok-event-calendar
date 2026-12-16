@@ -27,6 +27,9 @@ window.PRIDE3G = {
 
   hideSeeds: true,
 
+  /* 優勝表示に出す肩書き。PRIDE with FEST は11月から始まったので、
+     11月の優勝者が初代、12月は2代目。毎月ここだけ直せばページが変わります。 */
+  championTitle: "PRIDE with FEST 2代目王者",
   champion: "ひな🌻🦀🍜",
   runnerUp: "スミワタル",
   thirdPlaceWinner: "saku🍣💐",

@@ -383,12 +383,28 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   letter-spacing:.2em;text-indent:.2em;color:var(--gold-lt);margin:6px 0 12px}
 /* 優勝者の顔写真。名前だけだと寂しいので大きく出します（2026-12-16 福本）。
    準優勝・3位はメダルの横に小さく添えます。画像が無い人は頭文字の丸になります。 */
-.champ .chav{display:flex;justify-content:center;margin:26px 0 22px}
+.champ .chav{display:flex;justify-content:center;margin:34px 0 28px}
 .champ .chvw{position:relative;display:inline-flex}
+/* 外枠の飾り（2026-12-16 福本「外枠の空白が寂しい」）。四隅の金の飾りと、内側にもう一本の線。 */
+.champ .frmln{position:absolute;inset:11px;border-radius:15px;pointer-events:none;z-index:1;
+  border:1px solid rgba(255,221,138,.30);
+  box-shadow:inset 0 0 22px rgba(255,200,61,.07)}
+.champ .cnr{position:absolute;width:clamp(40px,9.5vw,60px);height:clamp(40px,9.5vw,60px);
+  z-index:2;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.champ .cnr path{fill:none;stroke:#e8c25f;stroke-width:1.7;stroke-linecap:round}
+.champ .cnr .ln2{stroke:rgba(255,230,160,.6);stroke-width:1}
+.champ .cnr .sw{stroke:rgba(255,230,160,.75);stroke-width:1.3}
+.champ .cnr .lf3{fill:#e8c25f;stroke:none}
+.champ .c1{left:9px;top:9px}
+.champ .c2{right:9px;top:9px;transform:scaleX(-1)}
+.champ .c3{left:9px;bottom:9px;transform:scaleY(-1)}
+.champ .c4{right:9px;bottom:9px;transform:rotate(180deg)}
+
 /* 優勝者の顔写真を囲む月桂冠と金の多重枠（2026-12-16 福本「もっと豪華に」）。
    葉は assets ではなくこのSVGで描いています。色は .lf / .lf2 / .br を直せば変わります。 */
 .champ .wr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:222%;height:222%;pointer-events:none;z-index:0;
+  width:188%;height:188%;pointer-events:none;z-index:0;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(255,205,80,.45))}
 .champ .wr .lf{fill:url(#wg);stroke:rgba(90,60,6,.45);stroke-width:.6}
 .champ .wr .lf2{fill:url(#wg2);opacity:.92}
@@ -855,62 +871,10 @@ if (HAS) {
   area.innerHTML = `
     <section class="champ"><div class="inner">
       <div class="lb">Champion</div>
-      <div class="chav"><span class="chvw"><svg class="wr" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><linearGradient id="wg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="14%" stop-color="#ffeba6"/><stop offset="34%" stop-color="#f3c758"/><stop offset="54%" stop-color="#b8861a"/><stop offset="72%" stop-color="#f0cb62"/><stop offset="100%" stop-color="#fff3c9"/></linearGradient><linearGradient id="wg2" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="60%" stop-color="#c79324"/><stop offset="100%" stop-color="#ffeec0"/></linearGradient></defs><g class="wrg"><path class="lf" d="M0 0 C 3.9 -3.8, 9.6 -2.7, 13.0 0 C 9.6 2.7, 3.9 3.8, 0 0 Z" transform="translate(102.9 183.9) rotate(42.0)"/>
-<path class="lf" d="M0 0 C 4.1 -4.0, 10.1 -2.9, 13.7 0 C 10.1 2.9, 4.1 4.0, 0 0 Z" transform="translate(120.6 181.4) rotate(29.8)"/>
-<path class="lf" d="M0 0 C 4.3 -4.2, 10.6 -3.0, 14.3 0 C 10.6 3.0, 4.3 4.2, 0 0 Z" transform="translate(137.3 175.3) rotate(17.7)"/>
-<path class="lf" d="M0 0 C 4.5 -4.3, 11.1 -3.1, 15.0 0 C 11.1 3.1, 4.5 4.3, 0 0 Z" transform="translate(152.3 165.7) rotate(5.5)"/>
-<path class="lf" d="M0 0 C 4.7 -4.5, 11.6 -3.3, 15.7 0 C 11.6 3.3, 4.7 4.5, 0 0 Z" transform="translate(165.0 153.2) rotate(-6.7)"/>
-<path class="lf" d="M0 0 C 4.9 -4.7, 12.1 -3.4, 16.3 0 C 12.1 3.4, 4.9 4.7, 0 0 Z" transform="translate(174.7 138.4) rotate(-18.8)"/>
-<path class="lf" d="M0 0 C 5.1 -4.9, 12.6 -3.5, 17.0 0 C 12.6 3.5, 5.1 4.9, 0 0 Z" transform="translate(181.1 121.7) rotate(-31.0)"/>
-<path class="lf" d="M0 0 C 5.3 -5.1, 13.1 -3.7, 17.7 0 C 13.1 3.7, 5.3 5.1, 0 0 Z" transform="translate(183.9 104.2) rotate(-43.2)"/>
-<path class="lf" d="M0 0 C 5.5 -5.3, 13.6 -3.8, 18.3 0 C 13.6 3.8, 5.5 5.3, 0 0 Z" transform="translate(182.9 86.4) rotate(-55.3)"/>
-<path class="lf" d="M0 0 C 5.7 -5.5, 14.1 -4.0, 19.0 0 C 14.1 4.0, 5.7 5.5, 0 0 Z" transform="translate(178.2 69.2) rotate(-67.5)"/>
-<path class="lf" d="M0 0 C 5.9 -5.7, 14.6 -4.1, 19.7 0 C 14.6 4.1, 5.9 5.7, 0 0 Z" transform="translate(169.9 53.4) rotate(-79.7)"/>
-<path class="lf" d="M0 0 C 6.1 -5.9, 15.0 -4.2, 20.3 0 C 15.0 4.2, 6.1 5.9, 0 0 Z" transform="translate(158.5 39.7) rotate(-91.8)"/>
-<path class="lf" d="M0 0 C 6.3 -6.1, 15.5 -4.4, 21.0 0 C 15.5 4.4, 6.3 6.1, 0 0 Z" transform="translate(144.5 28.8) rotate(-104.0)"/>
-<path class="lf2" d="M0 0 C 2.7 -2.6, 6.7 -1.9, 9.0 0 C 6.7 1.9, 2.7 2.6, 0 0 Z" transform="translate(110.0 171.3) rotate(14.0)"/>
-<path class="lf2" d="M0 0 C 2.9 -2.8, 7.1 -2.0, 9.6 0 C 7.1 2.0, 2.9 2.8, 0 0 Z" transform="translate(127.7 166.4) rotate(-0.7)"/>
-<path class="lf2" d="M0 0 C 3.0 -2.9, 7.5 -2.1, 10.1 0 C 7.5 2.1, 3.0 2.9, 0 0 Z" transform="translate(143.7 157.2) rotate(-15.3)"/>
-<path class="lf2" d="M0 0 C 3.2 -3.1, 7.9 -2.2, 10.7 0 C 7.9 2.2, 3.2 3.1, 0 0 Z" transform="translate(156.7 144.3) rotate(-30.0)"/>
-<path class="lf2" d="M0 0 C 3.4 -3.3, 8.3 -2.3, 11.2 0 C 8.3 2.3, 3.4 3.3, 0 0 Z" transform="translate(166.1 128.5) rotate(-44.7)"/>
-<path class="lf2" d="M0 0 C 3.5 -3.4, 8.7 -2.5, 11.8 0 C 8.7 2.5, 3.5 3.4, 0 0 Z" transform="translate(171.2 110.8) rotate(-59.3)"/>
-<path class="lf2" d="M0 0 C 3.7 -3.6, 9.1 -2.6, 12.3 0 C 9.1 2.6, 3.7 3.6, 0 0 Z" transform="translate(171.6 92.5) rotate(-74.0)"/>
-<path class="lf2" d="M0 0 C 3.9 -3.7, 9.5 -2.7, 12.9 0 C 9.5 2.7, 3.9 3.7, 0 0 Z" transform="translate(167.4 74.6) rotate(-88.7)"/>
-<path class="lf2" d="M0 0 C 4.0 -3.9, 9.9 -2.8, 13.4 0 C 9.9 2.8, 4.0 3.9, 0 0 Z" transform="translate(158.7 58.4) rotate(-103.3)"/>
-<path class="lf2" d="M0 0 C 4.2 -4.1, 10.4 -2.9, 14.0 0 C 10.4 2.9, 4.2 4.1, 0 0 Z" transform="translate(146.3 44.8) rotate(-118.0)"/>
-<circle class="br" cx="138.0" cy="165.8" r="2.2"/>
-<circle class="br" cx="165.8" cy="138.0" r="2.2"/>
-<circle class="br" cx="176.0" cy="100.0" r="2.2"/>
-<circle class="br" cx="165.8" cy="62.0" r="2.2"/><g transform="translate(200 0) scale(-1 1)"><path class="lf" d="M0 0 C 3.9 -3.8, 9.6 -2.7, 13.0 0 C 9.6 2.7, 3.9 3.8, 0 0 Z" transform="translate(102.9 183.9) rotate(42.0)"/>
-<path class="lf" d="M0 0 C 4.1 -4.0, 10.1 -2.9, 13.7 0 C 10.1 2.9, 4.1 4.0, 0 0 Z" transform="translate(120.6 181.4) rotate(29.8)"/>
-<path class="lf" d="M0 0 C 4.3 -4.2, 10.6 -3.0, 14.3 0 C 10.6 3.0, 4.3 4.2, 0 0 Z" transform="translate(137.3 175.3) rotate(17.7)"/>
-<path class="lf" d="M0 0 C 4.5 -4.3, 11.1 -3.1, 15.0 0 C 11.1 3.1, 4.5 4.3, 0 0 Z" transform="translate(152.3 165.7) rotate(5.5)"/>
-<path class="lf" d="M0 0 C 4.7 -4.5, 11.6 -3.3, 15.7 0 C 11.6 3.3, 4.7 4.5, 0 0 Z" transform="translate(165.0 153.2) rotate(-6.7)"/>
-<path class="lf" d="M0 0 C 4.9 -4.7, 12.1 -3.4, 16.3 0 C 12.1 3.4, 4.9 4.7, 0 0 Z" transform="translate(174.7 138.4) rotate(-18.8)"/>
-<path class="lf" d="M0 0 C 5.1 -4.9, 12.6 -3.5, 17.0 0 C 12.6 3.5, 5.1 4.9, 0 0 Z" transform="translate(181.1 121.7) rotate(-31.0)"/>
-<path class="lf" d="M0 0 C 5.3 -5.1, 13.1 -3.7, 17.7 0 C 13.1 3.7, 5.3 5.1, 0 0 Z" transform="translate(183.9 104.2) rotate(-43.2)"/>
-<path class="lf" d="M0 0 C 5.5 -5.3, 13.6 -3.8, 18.3 0 C 13.6 3.8, 5.5 5.3, 0 0 Z" transform="translate(182.9 86.4) rotate(-55.3)"/>
-<path class="lf" d="M0 0 C 5.7 -5.5, 14.1 -4.0, 19.0 0 C 14.1 4.0, 5.7 5.5, 0 0 Z" transform="translate(178.2 69.2) rotate(-67.5)"/>
-<path class="lf" d="M0 0 C 5.9 -5.7, 14.6 -4.1, 19.7 0 C 14.6 4.1, 5.9 5.7, 0 0 Z" transform="translate(169.9 53.4) rotate(-79.7)"/>
-<path class="lf" d="M0 0 C 6.1 -5.9, 15.0 -4.2, 20.3 0 C 15.0 4.2, 6.1 5.9, 0 0 Z" transform="translate(158.5 39.7) rotate(-91.8)"/>
-<path class="lf" d="M0 0 C 6.3 -6.1, 15.5 -4.4, 21.0 0 C 15.5 4.4, 6.3 6.1, 0 0 Z" transform="translate(144.5 28.8) rotate(-104.0)"/>
-<path class="lf2" d="M0 0 C 2.7 -2.6, 6.7 -1.9, 9.0 0 C 6.7 1.9, 2.7 2.6, 0 0 Z" transform="translate(110.0 171.3) rotate(14.0)"/>
-<path class="lf2" d="M0 0 C 2.9 -2.8, 7.1 -2.0, 9.6 0 C 7.1 2.0, 2.9 2.8, 0 0 Z" transform="translate(127.7 166.4) rotate(-0.7)"/>
-<path class="lf2" d="M0 0 C 3.0 -2.9, 7.5 -2.1, 10.1 0 C 7.5 2.1, 3.0 2.9, 0 0 Z" transform="translate(143.7 157.2) rotate(-15.3)"/>
-<path class="lf2" d="M0 0 C 3.2 -3.1, 7.9 -2.2, 10.7 0 C 7.9 2.2, 3.2 3.1, 0 0 Z" transform="translate(156.7 144.3) rotate(-30.0)"/>
-<path class="lf2" d="M0 0 C 3.4 -3.3, 8.3 -2.3, 11.2 0 C 8.3 2.3, 3.4 3.3, 0 0 Z" transform="translate(166.1 128.5) rotate(-44.7)"/>
-<path class="lf2" d="M0 0 C 3.5 -3.4, 8.7 -2.5, 11.8 0 C 8.7 2.5, 3.5 3.4, 0 0 Z" transform="translate(171.2 110.8) rotate(-59.3)"/>
-<path class="lf2" d="M0 0 C 3.7 -3.6, 9.1 -2.6, 12.3 0 C 9.1 2.6, 3.7 3.6, 0 0 Z" transform="translate(171.6 92.5) rotate(-74.0)"/>
-<path class="lf2" d="M0 0 C 3.9 -3.7, 9.5 -2.7, 12.9 0 C 9.5 2.7, 3.9 3.7, 0 0 Z" transform="translate(167.4 74.6) rotate(-88.7)"/>
-<path class="lf2" d="M0 0 C 4.0 -3.9, 9.9 -2.8, 13.4 0 C 9.9 2.8, 4.0 3.9, 0 0 Z" transform="translate(158.7 58.4) rotate(-103.3)"/>
-<path class="lf2" d="M0 0 C 4.2 -4.1, 10.4 -2.9, 14.0 0 C 10.4 2.9, 4.2 4.1, 0 0 Z" transform="translate(146.3 44.8) rotate(-118.0)"/>
-<circle class="br" cx="138.0" cy="165.8" r="2.2"/>
-<circle class="br" cx="165.8" cy="138.0" r="2.2"/>
-<circle class="br" cx="176.0" cy="100.0" r="2.2"/>
-<circle class="br" cx="165.8" cy="62.0" r="2.2"/></g></g></svg>${avatar(champ)}<span class="chbadge">🏆</span></span></div>
+      <div class="chav"><span class="chvw"><svg class="wr" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><linearGradient id="wg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="14%" stop-color="#ffeba6"/><stop offset="34%" stop-color="#f3c758"/><stop offset="54%" stop-color="#b8861a"/><stop offset="72%" stop-color="#f0cb62"/><stop offset="100%" stop-color="#fff3c9"/></linearGradient><linearGradient id="wg2" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="60%" stop-color="#c79324"/><stop offset="100%" stop-color="#ffeec0"/></linearGradient></defs><g class="wrg"><path class="lf" d="M0 0 C 3.6 -3.5, 8.9 -2.5, 12.0 0 C 8.9 2.5, 3.6 3.5, 0 0 Z" transform="translate(126.0 179.9) rotate(26.0)"/><path class="lf" d="M0 0 C 3.8 -3.6, 9.3 -2.6, 12.6 0 C 9.3 2.6, 3.8 3.6, 0 0 Z" transform="translate(142.0 172.7) rotate(14.0)"/><path class="lf" d="M0 0 C 3.9 -3.8, 9.7 -2.7, 13.2 0 C 9.7 2.7, 3.9 3.8, 0 0 Z" transform="translate(156.2 162.4) rotate(2.0)"/><path class="lf" d="M0 0 C 4.1 -4.0, 10.2 -2.9, 13.8 0 C 10.2 2.9, 4.1 4.0, 0 0 Z" transform="translate(168.0 149.4) rotate(-10.0)"/><path class="lf" d="M0 0 C 4.3 -4.2, 10.6 -3.0, 14.3 0 C 10.6 3.0, 4.3 4.2, 0 0 Z" transform="translate(176.7 134.2) rotate(-22.0)"/><path class="lf" d="M0 0 C 4.5 -4.3, 11.0 -3.1, 14.9 0 C 11.0 3.1, 4.5 4.3, 0 0 Z" transform="translate(182.2 117.5) rotate(-34.0)"/><path class="lf" d="M0 0 C 4.6 -4.5, 11.5 -3.2, 15.5 0 C 11.5 3.2, 4.6 4.5, 0 0 Z" transform="translate(184.0 100.0) rotate(-46.0)"/><path class="lf" d="M0 0 C 4.8 -4.7, 11.9 -3.4, 16.1 0 C 11.9 3.4, 4.8 4.7, 0 0 Z" transform="translate(182.2 82.5) rotate(-58.0)"/><path class="lf" d="M0 0 C 5.0 -4.8, 12.3 -3.5, 16.7 0 C 12.3 3.5, 5.0 4.8, 0 0 Z" transform="translate(176.7 65.8) rotate(-70.0)"/><path class="lf" d="M0 0 C 5.2 -5.0, 12.8 -3.6, 17.2 0 C 12.8 3.6, 5.2 5.0, 0 0 Z" transform="translate(168.0 50.6) rotate(-82.0)"/><path class="lf" d="M0 0 C 5.4 -5.2, 13.2 -3.7, 17.8 0 C 13.2 3.7, 5.4 5.2, 0 0 Z" transform="translate(156.2 37.6) rotate(-94.0)"/><path class="lf" d="M0 0 C 5.5 -5.3, 13.6 -3.8, 18.4 0 C 13.6 3.8, 5.5 5.3, 0 0 Z" transform="translate(142.0 27.3) rotate(-106.0)"/><path class="lf" d="M0 0 C 5.7 -5.5, 14.1 -4.0, 19.0 0 C 14.1 4.0, 5.7 5.5, 0 0 Z" transform="translate(126.0 20.1) rotate(-118.0)"/><path class="lf2" d="M0 0 C 2.4 -2.3, 5.9 -1.7, 8.0 0 C 5.9 1.7, 2.4 2.3, 0 0 Z" transform="translate(129.7 166.7) rotate(-2.0)"/><path class="lf2" d="M0 0 C 2.6 -2.5, 6.3 -1.8, 8.6 0 C 6.3 1.8, 2.6 2.5, 0 0 Z" transform="translate(145.4 157.2) rotate(-16.4)"/><path class="lf2" d="M0 0 C 2.7 -2.6, 6.7 -1.9, 9.1 0 C 6.7 1.9, 2.7 2.6, 0 0 Z" transform="translate(158.2 144.0) rotate(-30.9)"/><path class="lf2" d="M0 0 C 2.9 -2.8, 7.2 -2.0, 9.7 0 C 7.2 2.0, 2.9 2.8, 0 0 Z" transform="translate(167.4 128.1) rotate(-45.3)"/><path class="lf2" d="M0 0 C 3.1 -3.0, 7.6 -2.1, 10.2 0 C 7.6 2.1, 3.1 3.0, 0 0 Z" transform="translate(172.2 110.4) rotate(-59.8)"/><path class="lf2" d="M0 0 C 3.2 -3.1, 8.0 -2.3, 10.8 0 C 8.0 2.3, 3.2 3.1, 0 0 Z" transform="translate(172.6 92.1) rotate(-74.2)"/><path class="lf2" d="M0 0 C 3.4 -3.3, 8.4 -2.4, 11.3 0 C 8.4 2.4, 3.4 3.3, 0 0 Z" transform="translate(168.3 74.2) rotate(-88.7)"/><path class="lf2" d="M0 0 C 3.6 -3.4, 8.8 -2.5, 11.9 0 C 8.8 2.5, 3.6 3.4, 0 0 Z" transform="translate(159.7 58.0) rotate(-103.1)"/><path class="lf2" d="M0 0 C 3.7 -3.6, 9.2 -2.6, 12.4 0 C 9.2 2.6, 3.7 3.6, 0 0 Z" transform="translate(147.4 44.4) rotate(-117.6)"/><path class="lf2" d="M0 0 C 3.9 -3.8, 9.6 -2.7, 13.0 0 C 9.6 2.7, 3.9 3.8, 0 0 Z" transform="translate(132.0 34.4) rotate(-132.0)"/><circle class="br" cx="144.7" cy="161.5" r="2"/><circle class="br" cx="168.3" cy="133.3" r="2"/><circle class="br" cx="175.8" cy="94.7" r="2"/><circle class="br" cx="163.0" cy="57.5" r="2"/><g transform="translate(200 0) scale(-1 1)"><path class="lf" d="M0 0 C 3.6 -3.5, 8.9 -2.5, 12.0 0 C 8.9 2.5, 3.6 3.5, 0 0 Z" transform="translate(126.0 179.9) rotate(26.0)"/><path class="lf" d="M0 0 C 3.8 -3.6, 9.3 -2.6, 12.6 0 C 9.3 2.6, 3.8 3.6, 0 0 Z" transform="translate(142.0 172.7) rotate(14.0)"/><path class="lf" d="M0 0 C 3.9 -3.8, 9.7 -2.7, 13.2 0 C 9.7 2.7, 3.9 3.8, 0 0 Z" transform="translate(156.2 162.4) rotate(2.0)"/><path class="lf" d="M0 0 C 4.1 -4.0, 10.2 -2.9, 13.8 0 C 10.2 2.9, 4.1 4.0, 0 0 Z" transform="translate(168.0 149.4) rotate(-10.0)"/><path class="lf" d="M0 0 C 4.3 -4.2, 10.6 -3.0, 14.3 0 C 10.6 3.0, 4.3 4.2, 0 0 Z" transform="translate(176.7 134.2) rotate(-22.0)"/><path class="lf" d="M0 0 C 4.5 -4.3, 11.0 -3.1, 14.9 0 C 11.0 3.1, 4.5 4.3, 0 0 Z" transform="translate(182.2 117.5) rotate(-34.0)"/><path class="lf" d="M0 0 C 4.6 -4.5, 11.5 -3.2, 15.5 0 C 11.5 3.2, 4.6 4.5, 0 0 Z" transform="translate(184.0 100.0) rotate(-46.0)"/><path class="lf" d="M0 0 C 4.8 -4.7, 11.9 -3.4, 16.1 0 C 11.9 3.4, 4.8 4.7, 0 0 Z" transform="translate(182.2 82.5) rotate(-58.0)"/><path class="lf" d="M0 0 C 5.0 -4.8, 12.3 -3.5, 16.7 0 C 12.3 3.5, 5.0 4.8, 0 0 Z" transform="translate(176.7 65.8) rotate(-70.0)"/><path class="lf" d="M0 0 C 5.2 -5.0, 12.8 -3.6, 17.2 0 C 12.8 3.6, 5.2 5.0, 0 0 Z" transform="translate(168.0 50.6) rotate(-82.0)"/><path class="lf" d="M0 0 C 5.4 -5.2, 13.2 -3.7, 17.8 0 C 13.2 3.7, 5.4 5.2, 0 0 Z" transform="translate(156.2 37.6) rotate(-94.0)"/><path class="lf" d="M0 0 C 5.5 -5.3, 13.6 -3.8, 18.4 0 C 13.6 3.8, 5.5 5.3, 0 0 Z" transform="translate(142.0 27.3) rotate(-106.0)"/><path class="lf" d="M0 0 C 5.7 -5.5, 14.1 -4.0, 19.0 0 C 14.1 4.0, 5.7 5.5, 0 0 Z" transform="translate(126.0 20.1) rotate(-118.0)"/><path class="lf2" d="M0 0 C 2.4 -2.3, 5.9 -1.7, 8.0 0 C 5.9 1.7, 2.4 2.3, 0 0 Z" transform="translate(129.7 166.7) rotate(-2.0)"/><path class="lf2" d="M0 0 C 2.6 -2.5, 6.3 -1.8, 8.6 0 C 6.3 1.8, 2.6 2.5, 0 0 Z" transform="translate(145.4 157.2) rotate(-16.4)"/><path class="lf2" d="M0 0 C 2.7 -2.6, 6.7 -1.9, 9.1 0 C 6.7 1.9, 2.7 2.6, 0 0 Z" transform="translate(158.2 144.0) rotate(-30.9)"/><path class="lf2" d="M0 0 C 2.9 -2.8, 7.2 -2.0, 9.7 0 C 7.2 2.0, 2.9 2.8, 0 0 Z" transform="translate(167.4 128.1) rotate(-45.3)"/><path class="lf2" d="M0 0 C 3.1 -3.0, 7.6 -2.1, 10.2 0 C 7.6 2.1, 3.1 3.0, 0 0 Z" transform="translate(172.2 110.4) rotate(-59.8)"/><path class="lf2" d="M0 0 C 3.2 -3.1, 8.0 -2.3, 10.8 0 C 8.0 2.3, 3.2 3.1, 0 0 Z" transform="translate(172.6 92.1) rotate(-74.2)"/><path class="lf2" d="M0 0 C 3.4 -3.3, 8.4 -2.4, 11.3 0 C 8.4 2.4, 3.4 3.3, 0 0 Z" transform="translate(168.3 74.2) rotate(-88.7)"/><path class="lf2" d="M0 0 C 3.6 -3.4, 8.8 -2.5, 11.9 0 C 8.8 2.5, 3.6 3.4, 0 0 Z" transform="translate(159.7 58.0) rotate(-103.1)"/><path class="lf2" d="M0 0 C 3.7 -3.6, 9.2 -2.6, 12.4 0 C 9.2 2.6, 3.7 3.6, 0 0 Z" transform="translate(147.4 44.4) rotate(-117.6)"/><path class="lf2" d="M0 0 C 3.9 -3.8, 9.6 -2.7, 13.0 0 C 9.6 2.7, 3.9 3.8, 0 0 Z" transform="translate(132.0 34.4) rotate(-132.0)"/><circle class="br" cx="144.7" cy="161.5" r="2"/><circle class="br" cx="168.3" cy="133.3" r="2"/><circle class="br" cx="175.8" cy="94.7" r="2"/><circle class="br" cx="163.0" cy="57.5" r="2"/></g></g></svg>${avatar(champ)}<span class="chbadge">🏆</span></span></div>
       <div class="crwn">${esc(DATA.championTitle || "PRIDE 王者")}</div>
       <div class="nm">${esc(champ)}</div>
-    </div></section>
+    </div><span class="frmln"></span><svg class="cnr c1" viewBox="0 0 68 68" aria-hidden="true" focusable="false"><path class="ln" d="M3 42 L3 13 Q3 3 13 3 L42 3"/><path class="ln2" d="M10 42 L10 17 Q10 10 17 10 L42 10"/><path class="sw" d="M10 42 C10 53 23 54 24 43 C24.7 35 15 34 14 42"/><path class="lf3" d="M42 3 C51 3 58 6 62 12 C53 12 46 9 42 3 Z"/><path class="lf3" d="M3 42 C3 51 6 58 12 62 C12 53 9 46 3 42 Z"/></svg><svg class="cnr c2" viewBox="0 0 68 68" aria-hidden="true" focusable="false"><path class="ln" d="M3 42 L3 13 Q3 3 13 3 L42 3"/><path class="ln2" d="M10 42 L10 17 Q10 10 17 10 L42 10"/><path class="sw" d="M10 42 C10 53 23 54 24 43 C24.7 35 15 34 14 42"/><path class="lf3" d="M42 3 C51 3 58 6 62 12 C53 12 46 9 42 3 Z"/><path class="lf3" d="M3 42 C3 51 6 58 12 62 C12 53 9 46 3 42 Z"/></svg><svg class="cnr c3" viewBox="0 0 68 68" aria-hidden="true" focusable="false"><path class="ln" d="M3 42 L3 13 Q3 3 13 3 L42 3"/><path class="ln2" d="M10 42 L10 17 Q10 10 17 10 L42 10"/><path class="sw" d="M10 42 C10 53 23 54 24 43 C24.7 35 15 34 14 42"/><path class="lf3" d="M42 3 C51 3 58 6 62 12 C53 12 46 9 42 3 Z"/><path class="lf3" d="M3 42 C3 51 6 58 12 62 C12 53 9 46 3 42 Z"/></svg><svg class="cnr c4" viewBox="0 0 68 68" aria-hidden="true" focusable="false"><path class="ln" d="M3 42 L3 13 Q3 3 13 3 L42 3"/><path class="ln2" d="M10 42 L10 17 Q10 10 17 10 L42 10"/><path class="sw" d="M10 42 C10 53 23 54 24 43 C24.7 35 15 34 14 42"/><path class="lf3" d="M42 3 C51 3 58 6 62 12 C53 12 46 9 42 3 Z"/><path class="lf3" d="M3 42 C3 51 6 58 12 62 C12 53 9 46 3 42 Z"/></svg></section>
     ${ru ? `<section class="runner">
       <div class="medal">🥈</div>
       ${avatar(ru)}

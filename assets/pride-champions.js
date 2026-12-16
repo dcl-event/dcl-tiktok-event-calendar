@@ -46,6 +46,10 @@ window.PRIDE_CHAMPIONS = [
     label: "PRIDE with FEST 11月 TOP ／ 4代目王者",
     div: "TOP",    name: "いぶ将軍🪭",     user: "eve_122394",    when: "2026年11月" },
 
+  { ev: "PRIDE with FEST 12月", ttl: "5代目王者",
+    label: "PRIDE with FEST 12月 TOP ／ 5代目王者",
+    div: "TOP",    name: "もえの湯♨️",     user: "moena0604",     when: "2026年12月" },
+
   /* ── 🟡 MIDDLE の系譜（2026年10月に始まった別の系列）── */
   { ev: "PRIDE 第1回 MIDDLE",   ttl: "初代王者",
     label: "PRIDE 第1回 MIDDLE ／ 初代王者",
@@ -53,5 +57,9 @@ window.PRIDE_CHAMPIONS = [
 
   { ev: "PRIDE with FEST 11月", ttl: "2代目王者",
     label: "PRIDE with FEST 11月 MIDDLE ／ 2代目王者",
-    div: "MIDDLE", name: "工藤阿弥香🤍🪽", user: "ayakakudo0210", when: "2026年11月" }
+    div: "MIDDLE", name: "工藤阿弥香🤍🪽", user: "ayakakudo0210", when: "2026年11月" },
+
+  { ev: "PRIDE with FEST 12月", ttl: "3代目王者",
+    label: "PRIDE with FEST 12月 MIDDLE ／ 3代目王者",
+    div: "MIDDLE", name: "ひな🌻🦀🍜",     user: "h8n27kn",       when: "2026年12月" }
 ];

@@ -5,7 +5,7 @@
    ⚠️ ダイヤの実数はこのファイルに書かない。ページに出る可能性があるため。 */
 window.PRIDE3 = {
   division: "TOP",                                  // ライバー向けページにだけ出す
-  status: "live",                                  // entry → set(対戦カード発表) → live → done
+  status: "done",                                  // entry → set(対戦カード発表) → live → done
 
   entryDeadline: "2026-12-04T23:59:00+09:00",      // 締切 12/4(金) 23:59
   announceDate: "12/07(月)",                        // 山割り発表
@@ -25,9 +25,9 @@ window.PRIDE3 = {
 
   hideSeeds: true,
 
-  champion: "",
-  runnerUp: "",
-  thirdPlaceWinner: "",
+  champion: "もえの湯♨️",
+  runnerUp: "のん🤧🧂",
+  thirdPlaceWinner: "ゆあ🐶🍫",
 
   format: [
     { n: "2名",     br: "決勝のみ",    bye: "—",    nights: "12/15" },
@@ -111,9 +111,11 @@ window.PRIDE3 = {
         ルールの「3人バトル」の記述もページから外してある。 */
   /* ── 準決勝の結果（2026-12-15 福本から）──────────────────────
        もえの湯♨️ 勝ち（vs ゆあ🐶🍫）／ のん🤧🧂 勝ち（vs おどぎ⛄️🥕🎀）
-     ── 決勝・3位決定戦（12/15(火) 22:00・どちらも3回勝負）──────────
-       決勝      もえの湯♨️ vs のん🤧🧂
-       3位決定戦 ゆあ🐶🍫 vs おどぎ⛄️🥕🎀 */
+     ── 決勝・3位決定戦の結果（2026-12-16 福本から）──────────────
+       決勝      もえの湯♨️ 勝ち（vs のん🤧🧂）     → 優勝 もえの湯♨️／準優勝 のん🤧🧂
+       3位決定戦 ゆあ🐶🍫 勝ち（vs おどぎ⛄️🥕🎀）  → 3位 ゆあ🐶🍫
+       これで TOP 12月は終了。status を "done" にしてあります。
+       歴代王者の名簿(assets/pride-champions.js)にも もえの湯♨️ を5代目として追加済み。 */
 
   rounds: [
     { name: "1回戦", date: "12/13(日)", matches: [
@@ -131,9 +133,9 @@ window.PRIDE3 = {
     { name: "決勝・3位決定戦", date: "12/15(火)", matches: [
       /* matches[0] が決勝。優勝者の判定がここを見るので、順番を入れ替えないこと */
       { id: "FINAL",     at: "2026-12-15T22:00:00+09:00", src: [0, 1],
-        a: { seed: 1, name: "もえの湯♨️" }, b: { seed: 2, name: "のん🤧🧂" } },
+        a: { seed: 1, name: "もえの湯♨️" }, b: { seed: 2, name: "のん🤧🧂" }, winner: "a" },
       { id: "3位決定戦", at: "2026-12-15T22:00:00+09:00",
-        a: { seed: 4, name: "ゆあ🐶🍫" }, b: { seed: 3, name: "おどぎ⛄️🥕🎀" } }
+        a: { seed: 4, name: "ゆあ🐶🍫" }, b: { seed: 3, name: "おどぎ⛄️🥕🎀" }, winner: "a" }
     ]}
   ]
 };

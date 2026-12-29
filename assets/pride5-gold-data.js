@@ -2,7 +2,7 @@
    ⚠️ 表に出す名前は TOP / MIDDLE。「20万ダイヤ以上／以下」は社内の招待基準で、ページには書かない
    ⚠️ この回だけ LIVE FEST のラウンドに対応しません。LIVE FEST 3 は TOP（20万ダイヤ以上）が対象で、
       MIDDLE の方は入らないためです。日程だけ PRIDE TOP 12月 に合わせています。
-   ここだけ直せば、企画書ページ(pride5-gold.html)と配布ページ(pride5-gold-bracket.html)が両方変わります。
+   ここだけ直せば、出場者ページ(pride5-gold.html)と配布ページ(pride5-gold-bracket.html)が両方変わります。
    いまは status:"entry"＝エントリー受付中。出場者が確定したら entrants と rounds を入れる。
    ⚠️ ダイヤの実数はこのファイルに書かない。ページに出る可能性があるため。 */
 window.PRIDE3G = {

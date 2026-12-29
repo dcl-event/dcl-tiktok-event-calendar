@@ -1,6 +1,6 @@
 /* PRIDE 2027 第1回 MIDDLE（1/29(金)〜1/31(日)）─ 共有データ
    ⚠️ 表に出す名前は TOP / MIDDLE。「20万ダイヤ以上／以下」は社内の招待基準で、ページには書かない
-   ここだけ直せば、企画書ページ(pride6-gold.html)と配布ページ(pride6-gold-bracket.html)が両方変わります。
+   ここだけ直せば、出場者ページ(pride6-gold.html)と配布ページ(pride6-gold-bracket.html)が両方変わります。
    いまは status:"entry"＝エントリー受付中。出場者が確定したら entrants と rounds を入れる。
    ⚠️ ダイヤの実数はこのファイルに書かない。ページに出る可能性があるため。
 

@@ -1,5 +1,5 @@
 /* 第3回 DCLトーナメント PRIDE ─ 共有データ
-   ここだけ直せば、企画書ページ(pride3.html)と配布ページ(pride3-bracket.html)が両方変わります。
+   ここだけ直せば、出場者ページ(pride3.html)と配布ページ(pride3-bracket.html)が両方変わります。
    翌月以降は finalLabel / finalDate / nights / format の夜だけ差し替えればそのまま使えます。 */
 window.PRIDE3 = {
   status: "done",                                  // entry → live → done

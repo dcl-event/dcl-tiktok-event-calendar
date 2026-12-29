@@ -1325,8 +1325,23 @@ if (HAS) {
   function bracket(root){
     const st = root.querySelector(".stage"), wd = root.querySelector(".word");
     if (!st || !wd) return;
-    /* 基準は画面(#intro)全体。.stage はロゴ幅ぴったりに縮むので使えない */
-    const rr = root.getBoundingClientRect(), wr = wd.getBoundingClientRect();
+    /* 基準は画面(#intro)全体。.stage はロゴ幅ぴったりに縮むので使えない。
+       .word はブロック要素なので、そのまま測ると「行の幅」＝画面幅になる。
+       文字そのものの幅がほしいので、色ズレ用の .gh が始まる手前までを
+       Range で測る（PR + I + DE の3ノード）。 */
+    const rr = root.getBoundingClientRect();
+    let wr = wd.getBoundingClientRect();
+    try {
+      let n = 0;
+      for (const c of wd.childNodes){
+        if (c.nodeType === 1 && c.classList && c.classList.contains("gh")) break;
+        n++;
+      }
+      const rg = document.createRange();
+      rg.setStart(wd, 0); rg.setEnd(wd, n);
+      const tr = rg.getBoundingClientRect();
+      if (tr.width > 40) wr = tr;
+    } catch(e){}
     const SW = rr.width, wx = wr.left - rr.left, ww = wr.width, wh = wr.height;
     if (!SW || !ww) return;
     const cyAbs = (wr.top - rr.top) + wh / 2;

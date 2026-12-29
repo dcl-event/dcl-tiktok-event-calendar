@@ -1602,7 +1602,8 @@ function countdownInto(root, target){
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const g = cv.getContext("2d"); if (!g) return;
     g.scale(dpr, dpr);
-    g.strokeStyle = "rgba(255,200,61,.105)"; g.lineWidth = .7;
+    /* ミドルはシルバー（TOP は金）。配色は :root の --gold 系に合わせている。 */
+    g.strokeStyle = "rgba(230,236,245,.10)"; g.lineWidth = .7;
     /* 横長の箱なので、横に3つ並べて端まで埋める */
     const R = Math.max(H * .62, W * .20), r = R / 3.4, cy = H / 2;
     for (const cx of [W * .5, W * .5 - R * 1.45, W * .5 + R * 1.45]){

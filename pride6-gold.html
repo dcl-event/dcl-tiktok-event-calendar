@@ -817,6 +817,37 @@ body.intro-on{overflow:hidden}
 .share.no b{color:#ffe3e3}
 .share.ok{color:#b9f0d4;background:rgba(40,199,111,.1);border:1px solid rgba(40,199,111,.38)}
 .share.ok b{color:#d8ffec}
+
+/* ══════════ 2027 新年の装い ══════════════════════════════════════
+   2026-12-29 福本さん指示。1月開催なので新年らしい色合いにした。
+   足したのは3つだけ＝①初日の出のグロウ ②ヒーロー上端の幕 ③金箔のきらめき。
+   🔴 このコメントから下、</style> の手前までを丸ごと消すと元の見た目に戻ります。 */
+body{
+  background:
+    radial-gradient(820px 320px at 50% -12%, rgba(255,116,52,.32) 0%, rgba(255,116,52,0) 68%),
+    radial-gradient(1280px 560px at 50% -8%, rgba(255,198,74,.28) 0%, rgba(255,198,74,0) 64%),
+    radial-gradient(620px 340px at 6% 10%, rgba(255,205,20,.18) 0%, rgba(255,205,20,0) 60%),
+    radial-gradient(760px 400px at 100% 2%, rgba(255,205,20,.26) 0%, rgba(255,205,20,0) 60%),
+    linear-gradient(180deg,#130c09 0%, var(--void) 58%);
+  background-attachment:fixed;
+}
+header.hero{
+  background:
+    linear-gradient(90deg,#c8a24a 0% 12.5%,#f4f0e6 12.5% 25%,#c8a24a 25% 37.5%,#f4f0e6 37.5% 50%,#c8a24a 50% 62.5%,#f4f0e6 62.5% 75%,#c8a24a 75% 87.5%,#f4f0e6 87.5% 100%) top center/100% 6px no-repeat,
+    linear-gradient(160deg,#1a1708 0%,#0e0f14 46%,#14161d 100%);
+}
+header.hero::after{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.030) 0 1px,transparent 1px 4px),
+    radial-gradient(1.6px 1.6px at 11% 26%, rgba(255,235,170,.75), transparent 62%),
+    radial-gradient(1.2px 1.2px at 24% 62%, rgba(255,235,170,.55), transparent 62%),
+    radial-gradient(2px 2px   at 38% 14%, rgba(255,228,150,.60), transparent 62%),
+    radial-gradient(1.3px 1.3px at 52% 78%, rgba(255,235,170,.50), transparent 62%),
+    radial-gradient(1.7px 1.7px at 67% 34%, rgba(255,228,150,.65), transparent 62%),
+    radial-gradient(1.1px 1.1px at 79% 68%, rgba(255,235,170,.45), transparent 62%),
+    radial-gradient(2.1px 2.1px at 88% 20%, rgba(255,232,160,.60), transparent 62%),
+    radial-gradient(1.4px 1.4px at 94% 54%, rgba(255,235,170,.50), transparent 62%);
+}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">

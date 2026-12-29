@@ -844,17 +844,10 @@ header.hero{
 }
 /* 斜めの光は消す（左右を対称にするため） */
 header.hero::before{content:none}
-/* 青海波＋走査線 */
+/* 青海波は 2026-12-29 に外した（福本さん「門松みたいな模様、気持ち悪い」）。
+   前面に出していた扇形の弧2枚を削除。走査線は元の ::after のまま残る。
+   z-index:1 は、文字がギョーシェ彫りの前に出るために必要なので残す。 */
 header.hero > *{position:relative;z-index:1}
-header.hero::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    radial-gradient(circle at 50% 100%,transparent 29%,rgba(230,236,245,.075) 30% 32.5%,transparent 33%,transparent 49%,rgba(230,236,245,.075) 50% 52.5%,transparent 53%,transparent 69%,rgba(230,236,245,.075) 70% 72.5%,transparent 73%),
-    radial-gradient(circle at 50% 100%,transparent 29%,rgba(230,236,245,.075) 30% 32.5%,transparent 33%,transparent 49%,rgba(230,236,245,.075) 50% 52.5%,transparent 53%,transparent 69%,rgba(230,236,245,.075) 70% 72.5%,transparent 73%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px);
-  background-size:56px 28px,56px 28px,auto;
-  background-position:0 0,28px 14px,0 0;
-}
 
 /* ══════════ ヒーローの地＝ギョーシェ彫り ══════════════════════
    2026-12-29 福本さん指示。PRIDE のボックスの背景に、紙幣や時計の

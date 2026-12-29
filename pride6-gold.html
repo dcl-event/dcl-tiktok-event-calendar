@@ -854,19 +854,10 @@ header.hero::after{
   background-size:56px 28px,56px 28px,auto;
   background-position:0 0,28px 14px,0 0;
 }
-
-/* ══════════ オープニング：基板トレースを光が走る ══════════════
-   2026-12-29 福本さん指示。「パソコンの基板に光がピーっと走る演出」。
-   PRIDEの文字が着弾する瞬間（0.58秒）に合わせて、直角に折れる配線を
-   光がランダムに走る。やめるときは #circuit の要素・このブロック・
-   JSの circuit() の3つを消す。 */
-#intro #circuit{position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;opacity:0;transition:opacity .4s ease}
-#intro.go #circuit{opacity:1}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
-  <div class="flash"></div><canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="flash"></div>
   <div class="stage">
     <div class="streak"></div>
     <div class="kicker">DCL Tournament</div>
@@ -1471,102 +1462,7 @@ function countdownInto(root, target){
   if (reduce || seen) { el.remove(); document.body.classList.remove("intro-on"); return; }
   try { sessionStorage.setItem("pride6g-intro", "1"); } catch(e){}
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
-  
-  /* ── 基板トレースを光が走る（PRIDE着弾に同期）── */
-  let rafId = 0;
-  function circuit(root){
-    const cv = root.querySelector("#circuit");
-    if (!cv || !cv.getContext || typeof Path2D === "undefined") return;
-    const ctx = cv.getContext("2d");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = root.clientWidth, H = root.clientHeight;
-    if (!W || !H) return;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.scale(dpr, dpr);
-
-    const HOT = (getComputedStyle(document.documentElement)
-                   .getPropertyValue("--gold") || "#ffc83d").trim();
-    const PITCH = 26;
-    const snap = v => Math.round(v / PITCH) * PITCH;
-    const rnd  = (a, b) => a + Math.random() * (b - a);
-    const coin = () => (Math.random() < .5 ? -1 : 1);
-
-    /* 画面の端から中へ、直角に折れながら歩く＝基板の配線 */
-    const traces = [];
-    for (let i = 0; i < 20; i++){
-      let x, y, dx, dy;
-      const side = (Math.random() * 4) | 0;
-      if      (side === 0){ x = -PITCH;     y = snap(rnd(0, H)); dx =  1; dy =  0; }
-      else if (side === 1){ x = W + PITCH;  y = snap(rnd(0, H)); dx = -1; dy =  0; }
-      else if (side === 2){ x = snap(rnd(0, W)); y = -PITCH;     dx =  0; dy =  1; }
-      else                { x = snap(rnd(0, W)); y = H + PITCH;  dx =  0; dy = -1; }
-      const pts = [[x, y]];
-      const legs = 3 + ((Math.random() * 5) | 0);
-      for (let k = 0; k < legs; k++){
-        const n = 2 + ((Math.random() * 7) | 0);
-        x += dx * n * PITCH; y += dy * n * PITCH;
-        pts.push([x, y]);
-        if (dx !== 0){ dx = 0; dy = coin(); } else { dy = 0; dx = coin(); }
-        if (x < -PITCH*3 || x > W + PITCH*3 || y < -PITCH*3 || y > H + PITCH*3) break;
-      }
-      if (pts.length < 3) continue;
-      const p = new Path2D(); p.moveTo(pts[0][0], pts[0][1]);
-      let len = 0;
-      for (let k = 1; k < pts.length; k++){
-        p.lineTo(pts[k][0], pts[k][1]);
-        len += Math.abs(pts[k][0] - pts[k-1][0]) + Math.abs(pts[k][1] - pts[k-1][1]);
-      }
-      traces.push({ p, len, pts, delay: rnd(0, 820), speed: rnd(.95, 1.9) });
-    }
-    if (!traces.length) return;
-
-    /* 配線そのものは下地に一度だけ描く（毎コマ描き直さない） */
-    const base = document.createElement("canvas");
-    base.width = cv.width; base.height = cv.height;
-    const bx = base.getContext("2d"); bx.scale(dpr, dpr);
-    bx.lineJoin = "miter"; bx.lineCap = "butt";
-    bx.strokeStyle = HOT; bx.lineWidth = 1; bx.globalAlpha = .13;
-    for (const t of traces) bx.stroke(t.p);
-    bx.fillStyle = HOT; bx.globalAlpha = .22;
-    for (const t of traces) for (const q of t.pts){
-      bx.beginPath(); bx.arc(q[0], q[1], 1.7, 0, 6.2832); bx.fill();
-    }
-
-    const T0 = performance.now() + 560;   /* PRIDE が着弾する瞬間 */
-    const LIFE = 2100;
-    const LAYERS = [[46, .10, 5], [27, .30, 2.6], [12, .95, 1.4]];
-
-    (function frame(now){
-      rafId = requestAnimationFrame(frame);
-      const t = now - T0;
-      ctx.clearRect(0, 0, W, H);
-      if (t < 0) return;
-      const fade = t > LIFE ? Math.max(0, 1 - (t - LIFE) / 450) : Math.min(1, t / 160);
-      if (fade <= 0){ cancelAnimationFrame(rafId); rafId = 0; return; }
-      ctx.globalAlpha = fade * .9;
-      ctx.drawImage(base, 0, 0, W, H);
-      ctx.lineJoin = "miter"; ctx.lineCap = "butt";
-      for (const tr of traces){
-        const d = (t - tr.delay) * tr.speed * .55;
-        if (d <= 0) continue;
-        const run = d % (tr.len + 260);        /* 走り切ったら少し置いてまた走る */
-        if (run > tr.len + 60) continue;
-        for (const L of LAYERS){
-          ctx.save();
-          ctx.globalAlpha = L[1] * fade;
-          ctx.strokeStyle = (L[2] < 2 ? "#fff" : HOT);
-          ctx.lineWidth = L[2];
-          if (L[2] < 2){ ctx.shadowColor = HOT; ctx.shadowBlur = 10; }
-          ctx.setLineDash([L[0], 1e6]);
-          ctx.lineDashOffset = -(run - L[0]);
-          ctx.stroke(tr.p);
-          ctx.restore();
-        }
-      }
-    })(performance.now());
-  }
-
-  const go = () => { el.classList.add("go"); circuit(el); setTimeout(close, 3000); };
+  const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
     ? document.fonts.load('400 100px Anton', 'PRIDE').catch(() => {})
     : Promise.resolve();
@@ -1574,7 +1470,6 @@ function countdownInto(root, target){
   let closed = false;
   function close(){
     if (closed) return; closed = true;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     el.classList.add("out");
     document.body.classList.remove("intro-on");
     setTimeout(() => el.remove(), 700);

@@ -874,6 +874,22 @@ header.hero::after{
 #intro .bracket circle{fill:var(--gold);opacity:0;
   animation:bkDot .2s var(--d,0s) ease-out forwards}
 @keyframes bkDot{to{opacity:.8}}
+
+/* ══════════ オープニングの地の模様 ══════════════════════════
+   2026-12-29 福本さん指示。①ビロードの垂れ幕＝細い縦線をやめて、
+   太くやわらかい縦の帯にする（線ではなく布に見せる）。
+   ②ギョーシェ彫り＝紙幣や時計の文字盤の彫り。canvas で描き、
+   その線の上を薄い光が左から右へ一度だけ流れる。
+   やめるときは この CSS と、JS の guilloche 関数と、それを呼んで
+   いる1行を消す（縦線に戻すなら .beams の上書きだけ消す）。 */
+#intro .beams{left:50%;top:50%;width:100vw;height:100vh;right:auto;bottom:auto;
+  transform:translate(-50%,-50%);
+  background:repeating-linear-gradient(90deg,
+    rgba(255,255,255,0) 0, rgba(255,255,255,.055) 46px, rgba(255,255,255,0) 92px);
+  animation:drape 1.2s .26s ease-out forwards}
+@keyframes drape{from{opacity:0}to{opacity:1}}
+#intro .guil{position:absolute;left:50%;transform:translateX(-50%);
+  pointer-events:none;z-index:-2}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -1551,7 +1567,78 @@ function countdownInto(root, target){
     root.insertBefore(svg, root.firstChild);
   }
 
-  const go = () => { bracket(el); el.classList.add("go"); setTimeout(close, 3400); };
+  /* ── ギョーシェ彫り（線の上を光が流れる）── */
+  function guilloche(root){
+    const wd = root.querySelector(".word");
+    if (!wd || !root.getContext && !document.createElement("canvas").getContext) return;
+    const rr = root.getBoundingClientRect(), wr = wd.getBoundingClientRect();
+    const W = Math.min(Math.round(rr.width), 860), H = Math.min(Math.round(rr.height), 360);
+    if (!W || !H) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mk = () => {
+      const o = document.createElement("canvas");
+      o.width = W * dpr; o.height = H * dpr;
+      const g = o.getContext("2d"); if (g) g.scale(dpr, dpr);
+      return [o, g];
+    };
+    const [cv, x] = mk(); if (!x) return;
+    const [dim, dg] = mk(), [lit, lg] = mk(), [scr, sx] = mk();
+    if (!dg || !lg || !sx) return;
+
+    /* 彫りの形：大きい円の内側を小さい円が転がる線を少しずつずらして重ねる */
+    const R = Math.min(W * .30, 158), r = R / 3.4, cx = W / 2, cy = H / 2;
+    const draw = (g, color, lw) => {
+      g.strokeStyle = color; g.lineWidth = lw;
+      for (let k = 0; k < 20; k++){
+        const d = R * .20 + k * R * .036;
+        g.beginPath();
+        for (let t = 0; t <= 6.3; t += .035){
+          const X = cx + (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t);
+          const Y = cy + (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
+          t ? g.lineTo(X, Y) : g.moveTo(X, Y);
+        }
+        g.closePath(); g.stroke();
+      }
+    };
+    draw(dg, "rgba(255,200,61,.13)", .6);     /* ふだん見えている彫り */
+    draw(lg, "rgba(255,236,170,.95)", .9);    /* 光が当たっている彫り */
+
+    cv.className = "guil";
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    cv.style.top = ((wr.top - rr.top) + wr.height / 2 - H / 2) + "px";
+    cv.setAttribute("aria-hidden", "true");
+    root.insertBefore(cv, root.firstChild);
+
+    const T0 = performance.now(), DELAY = 900, DUR = 1700, END = 3500;
+    const frame = now => {
+      const t = now - T0;
+      x.clearRect(0, 0, W, H);
+      x.globalAlpha = Math.min(1, Math.max(0, (t - 200) / 600));
+      x.drawImage(dim, 0, 0, W, H);
+      const p = (t - DELAY) / DUR;
+      if (p > 0 && p < 1){
+        sx.globalCompositeOperation = "source-over";
+        sx.clearRect(0, 0, W, H);
+        sx.drawImage(lit, 0, 0, W, H);
+        const bw = W * .40, mx = -bw + p * (W + 2 * bw);
+        const g = sx.createLinearGradient(mx - bw / 2, H, mx + bw / 2, 0);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(.5, "rgba(0,0,0,1)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        sx.globalCompositeOperation = "destination-in";
+        sx.fillStyle = g; sx.fillRect(0, 0, W, H);
+        x.globalAlpha = .85 * Math.sin(Math.PI * p);
+        x.globalCompositeOperation = "lighter";
+        x.drawImage(scr, 0, 0, W, H);
+        x.globalCompositeOperation = "source-over";
+      }
+      x.globalAlpha = 1;
+      if (t < END) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  const go = () => { bracket(el); guilloche(el); el.classList.add("go"); setTimeout(close, 3400); };
   const fontReady = (document.fonts && document.fonts.load)
     ? document.fonts.load('400 100px Anton', 'PRIDE').catch(() => {})
     : Promise.resolve();

@@ -15,9 +15,9 @@
       すでに配ったLINEのリンクがそこを指しています。
    ══════════════════════════════════════════════════════════════ */
 window.PRIDE_CURRENT = {
-  label:          "12月",
-  top:            "pride5.html",
-  middle:         "pride5-gold.html",
-  topBracket:     "pride5-bracket.html",
-  middleBracket:  "pride5-gold-bracket.html"
+  label:          "1月",
+  top:            "pride6.html",
+  middle:         "pride6-gold.html",
+  topBracket:     "pride6-bracket.html",
+  middleBracket:  "pride6-gold-bracket.html"
 };

@@ -711,6 +711,26 @@ header.hero::after{
   background-size:56px 28px,56px 28px,auto;
   background-position:0 0,28px 14px,0 0;
 }
+
+/* ══════════ オープニング：トーナメントの枝（案B） ══════════════
+   2026-12-29 福本さん指示。左右の端から対戦表の枝が描かれていき、
+   1本に集まった点で PRIDE が着弾する（0.58秒）。枝の形は実際の
+   トーナメント（4人→2人→1人が左右）で、ただの飾りの線ではない。
+   やめるときは この CSS ブロックと、JS の bracket 関数と、
+   オープニングの go の中でその関数を呼んでいる1行を消す。 */
+#intro .bracket{position:absolute;left:0;pointer-events:none;overflow:visible;z-index:-1;
+  opacity:0;animation:bkIn .18s .04s ease-out forwards, bkDim 1.1s .66s ease-out forwards}
+@keyframes bkIn{to{opacity:1}}
+@keyframes bkDim{to{opacity:.34}}
+#intro .bracket path{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-opacity:.5;
+  stroke-dasharray:1;stroke-dashoffset:1;
+  animation:bkDraw var(--t,.2s) var(--d,0s) ease-out forwards}
+@keyframes bkDraw{to{stroke-dashoffset:0}}
+#intro .bracket path.fin{stroke-width:2;stroke-opacity:1;
+  filter:drop-shadow(0 0 7px rgba(255,200,61,.55))}
+#intro .bracket circle{fill:var(--gold);opacity:0;
+  animation:bkDot .2s var(--d,0s) ease-out forwards}
+@keyframes bkDot{to{opacity:.8}}
 </style>
 </head><body class="intro-on">
 <div id="intro" aria-hidden="true">
@@ -1330,7 +1350,60 @@ if (HAS) {
   if (reduce || seen) { el.remove(); document.body.classList.remove("intro-on"); return; }
   try { sessionStorage.setItem("pride4-intro", "1"); } catch(e){}
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
-  const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
+  
+  /* ── トーナメントの枝（4人→2人→1人が左右から中央へ）── */
+  function bracket(root){
+    const st = root.querySelector(".stage"), wd = root.querySelector(".word");
+    if (!st || !wd) return;
+    const sr = st.getBoundingClientRect(), wr = wd.getBoundingClientRect();
+    const SW = sr.width, wx = wr.left - sr.left, ww = wr.width, wh = wr.height;
+    if (!SW || !ww) return;
+    const cyAbs = (wr.top - sr.top) + wh / 2;
+    const avail = Math.max(70, (SW - ww) / 2 - 6);   /* ロゴの外に使える幅 */
+    const g = Math.min(34, Math.max(18, wh * .26));  /* 枝の行間 */
+    const H = g * 6 + 36, cy = H / 2;
+
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "bracket");
+    svg.setAttribute("width", SW); svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + SW + " " + H);
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.top = (cyAbs - cy) + "px";
+
+    const line = (x1, y1, x2, y2, d, t, cls) => {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M" + x1 + " " + y1 + "L" + x2 + " " + y2);
+      p.setAttribute("pathLength", "1");
+      if (cls) p.setAttribute("class", cls);
+      p.style.setProperty("--d", d + "s"); p.style.setProperty("--t", t + "s");
+      svg.appendChild(p);
+    };
+    const dot = (x, y, d) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "2.3");
+      c.style.setProperty("--d", d + "s");
+      svg.appendChild(c);
+    };
+
+    for (const s of [-1, 1]){                        /* 左の山・右の山 */
+      const edge = s < 0 ? wx : wx + ww;
+      const X = o => edge + s * avail * o;
+      const x0 = X(.02), x1 = X(.40), x2 = X(.70), x3 = X(.98);
+      for (const k of [-3, -1, 1, 3]) line(x3, cy + k*g, x2, cy + k*g, .06, .20);  /* 1回戦 */
+      line(x2, cy - 3*g, x2, cy - 1*g, .22, .10);     /* 勝ち上がりの縦 */
+      line(x2, cy + 3*g, x2, cy + 1*g, .22, .10);
+      dot(x2, cy - 2*g, .30); dot(x2, cy + 2*g, .30);
+      line(x2, cy - 2*g, x1, cy - 2*g, .30, .14);     /* 準決勝 */
+      line(x2, cy + 2*g, x1, cy + 2*g, .30, .14);
+      line(x1, cy - 2*g, x1, cy + 2*g, .42, .08);
+      dot(x1, cy, .50);
+      line(x1, cy, x0, cy, .48, .10, "fin");          /* 決勝＝ロゴに着く */
+    }
+    st.insertBefore(svg, st.firstChild);
+  }
+
+  const go = () => { bracket(el); el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
     ? document.fonts.load('400 100px Anton', 'PRIDE').catch(() => {})
     : Promise.resolve();

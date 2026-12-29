@@ -1355,11 +1355,12 @@ if (HAS) {
   function bracket(root){
     const st = root.querySelector(".stage"), wd = root.querySelector(".word");
     if (!st || !wd) return;
-    const sr = st.getBoundingClientRect(), wr = wd.getBoundingClientRect();
-    const SW = sr.width, wx = wr.left - sr.left, ww = wr.width, wh = wr.height;
+    /* 基準は画面(#intro)全体。.stage はロゴ幅ぴったりに縮むので使えない */
+    const rr = root.getBoundingClientRect(), wr = wd.getBoundingClientRect();
+    const SW = rr.width, wx = wr.left - rr.left, ww = wr.width, wh = wr.height;
     if (!SW || !ww) return;
-    const cyAbs = (wr.top - sr.top) + wh / 2;
-    const avail = Math.max(70, (SW - ww) / 2 - 6);   /* ロゴの外に使える幅 */
+    const cyAbs = (wr.top - rr.top) + wh / 2;
+    const avail = Math.max(70, (SW - ww) / 2 - 10);  /* ロゴの外に使える幅 */
     const g = Math.min(34, Math.max(18, wh * .26));  /* 枝の行間 */
     const H = g * 6 + 36, cy = H / 2;
 
@@ -1400,7 +1401,7 @@ if (HAS) {
       dot(x1, cy, .50);
       line(x1, cy, x0, cy, .48, .10, "fin");          /* 決勝＝ロゴに着く */
     }
-    st.insertBefore(svg, st.firstChild);
+    root.insertBefore(svg, root.firstChild);
   }
 
   const go = () => { bracket(el); el.classList.add("go"); setTimeout(close, 3000); };

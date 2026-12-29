@@ -1458,18 +1458,44 @@ if (HAS) {
 
     /* 彫りの形：大きい円の内側を小さい円が転がる線を少しずつずらして重ねる。
        R を画面の長い方に合わせているので、外側の輪は画面からはみ出す＝アップ。 */
-    const R = Math.max(W, H) * .30, r = R / 3.4, cx = W / 2, cy = H / 2;
+    /* ロゴの帯は空けて、上の余白と下の余白にひとつずつ置く。
+       各輪の大きさはその余白の高さ基準＝余白からはみ出すくらいのアップ。 */
+    const wr2 = wd.getBoundingClientRect();
+    const cyLogo = (wr2.top - rr.top) + wr2.height / 2;
+    const clear = wr2.height * 1.15 + 34;
+    const bands = [];
+    const topH = cyLogo - clear, botY = cyLogo + clear, botH = H - botY;
+    if (topH > 110) bands.push([topH / 2, topH]);
+    if (botH > 110) bands.push([botY + botH / 2, botH]);
+    if (!bands.length) bands.push([H / 2, H]);
+
     const draw = (g, color, lw) => {
       g.strokeStyle = color; g.lineWidth = lw;
-      for (let k = 0; k < 22; k++){
-        const d = R * .20 + k * R * .034;
-        g.beginPath();
-        for (let t = 0; t <= 6.3; t += .025){
-          const X = cx + (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t);
-          const Y = cy + (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
-          t ? g.lineTo(X, Y) : g.moveTo(X, Y);
+      for (const [cy, bh] of bands){
+        const R = bh * .62, r = R / 3.4, cx = W / 2;
+        for (let k = 0; k < 22; k++){
+          const d = R * .20 + k * R * .034;
+          g.beginPath();
+          for (let t = 0; t <= 6.3; t += .025){
+            const X = cx + (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t);
+            const Y = cy + (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
+            t ? g.lineTo(X, Y) : g.moveTo(X, Y);
+          }
+          g.closePath(); g.stroke();
         }
-        g.closePath(); g.stroke();
+      }
+      /* ロゴの帯にかかったぶんを、ふちをぼかしながら消す */
+      const a = Math.max(0, cyLogo - clear * 1.5), z = Math.min(H, cyLogo + clear * 1.5);
+      if (z - a > 2){
+        const b = Math.max(a + 1, cyLogo - clear * .35), c = Math.min(z - 1, cyLogo + clear * .35);
+        const gr = g.createLinearGradient(0, a, 0, z);
+        gr.addColorStop(0, "rgba(0,0,0,0)");
+        gr.addColorStop(Math.min(1, Math.max(0, (b - a) / (z - a))), "rgba(0,0,0,1)");
+        gr.addColorStop(Math.min(1, Math.max(0, (c - a) / (z - a))), "rgba(0,0,0,1)");
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.globalCompositeOperation = "destination-out";
+        g.fillStyle = gr; g.fillRect(0, a, W, z - a);
+        g.globalCompositeOperation = "source-over";
       }
     };
     draw(dg, "rgba(255,200,61,.16)", .7);      /* ふだん見えている彫り */

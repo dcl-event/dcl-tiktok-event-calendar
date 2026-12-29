@@ -680,8 +680,8 @@ body{
 header.hero{
   border-color:rgba(255,200,61,.42);
   background:
-    linear-gradient(90deg,#c8a24a 0% 12.5%,#f4f0e6 12.5% 25%,#c8a24a 25% 37.5%,#f4f0e6 37.5% 50%,#c8a24a 50% 62.5%,#f4f0e6 62.5% 75%,#c8a24a 75% 87.5%,#f4f0e6 87.5% 100%) top center/100% 10px no-repeat,
-    linear-gradient(90deg,rgba(255,200,61,.6),rgba(255,200,61,.6)) 0 10px/100% 1px no-repeat,
+  /* 紅白幕は 2026-12-29 に外した（福本さん「ちょっとダサく感じる」）。
+     ここにあった2行＝紅白（ミドルは金白）のしましまと金の細線。戻すならここに書き足す。 */
     radial-gradient(560px 220px at 50% 0%, rgba(255,205,90,.17) 0%, rgba(0,0,0,0) 72%),
     linear-gradient(180deg,#19160a 0%,#101119 56%,#14161d 100%);
 }
@@ -698,6 +698,14 @@ header.hero::after{
   background-size:56px 28px,56px 28px,auto;
   background-position:0 0,28px 14px,0 0;
 }
+
+/* ══════════ ヒーローの地＝ギョーシェ彫り ══════════════════════
+   2026-12-29 福本さん指示。PRIDE のボックスの背景に、紙幣や時計の
+   文字盤のような彫りを薄く全面に敷く。canvas に一度だけ描くだけで
+   動かない（オープニングの流れる光とは別物）。
+   やめるときは この CSS と、JS の heroGuilloche の塊を消す。 */
+header.hero canvas.guilhero{position:absolute;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none}
 
 /* ══════════ オープニング：トーナメントの枝（案B） ══════════════
    2026-12-29 福本さん指示。左右の端から対戦表の枝が描かれていき、
@@ -1442,6 +1450,50 @@ if (HAS) {
       setTimeout(() => ta.remove(), 50);
     }
   });
+})();
+</script>
+
+<!-- ヒーローの地＝ギョーシェ彫り（2026-12-29 福本さん指示）。
+     大きい円の内側を小さい円が転がった線を少しずつずらして重ねる。
+     薄い金で一度だけ描く。窓の幅が変わったら描き直す。 -->
+<script>
+(function heroGuilloche(){
+  const hero = document.querySelector("header.hero");
+  if (!hero || !document.createElement("canvas").getContext) return;
+  let cv = null, timer = null;
+  const paint = () => {
+    const W = Math.round(hero.clientWidth), H = Math.round(hero.clientHeight);
+    if (!W || !H) return;
+    if (!cv){
+      cv = document.createElement("canvas");
+      cv.className = "guilhero";
+      cv.setAttribute("aria-hidden", "true");
+      hero.insertBefore(cv, hero.firstChild);
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext("2d"); if (!g) return;
+    g.scale(dpr, dpr);
+    g.strokeStyle = "rgba(255,200,61,.085)"; g.lineWidth = .7;
+    /* 横長の箱なので、横に3つ並べて端まで埋める */
+    const R = Math.max(H * .62, W * .20), r = R / 3.4, cy = H / 2;
+    for (const cx of [W * .5, W * .5 - R * 1.45, W * .5 + R * 1.45]){
+      for (let k = 0; k < 18; k++){
+        const d = R * .22 + k * R * .039;
+        g.beginPath();
+        for (let t = 0; t <= 6.3; t += .03){
+          const X = cx + (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t);
+          const Y = cy + (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
+          t ? g.lineTo(X, Y) : g.moveTo(X, Y);
+        }
+        g.closePath(); g.stroke();
+      }
+    }
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(paint, 180); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint).catch(paint);
+  paint();
+  window.addEventListener("resize", later);
 })();
 </script>
 </body></html>

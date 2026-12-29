@@ -853,6 +853,8 @@ header.hero::before{
     linear-gradient(180deg,transparent 0 44%,rgba(255,214,150,.13) 44% 45.6%,transparent 45.6% 52%,rgba(255,214,150,.09) 52% 53.2%,transparent 53.2% 60%,rgba(255,214,150,.06) 60% 61%,transparent 61%),
     radial-gradient(circle 165px at 50% 40%, rgba(255,162,80,.52) 0%, rgba(255,120,45,.30) 42%, rgba(255,120,45,.11) 60%, rgba(255,120,45,0) 72%);
 }
+/* 🔴 ロゴや文字より後ろに回す（日輪・青海波が文字に透けないように） */
+header.hero > *{position:relative;z-index:1}
 /* 青海波＋走査線 */
 header.hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
